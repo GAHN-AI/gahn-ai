@@ -17,7 +17,7 @@ const shell = "mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12";
 
 const navLinks = [
   { href: "#top", label: "Home" },
-  { href: "#learning-worlds", label: "Learning Worlds" },
+  { href: "#explore", label: "Explore" },
   { href: "#faq", label: "FAQ" },
 ];
 
@@ -46,8 +46,8 @@ const faqs = [
     a: "Early-access accounts are for people ages 13 and up, as described in our Terms. Learners below the age of majority need a parent or guardian's permission. The planned learning platform is intended for students and adult learners.",
   },
   {
-    q: "What are the learning worlds?",
-    a: "GAHN currently previews two Learning Worlds: School Help (frontend-only Live Preview) and Career Skills (Coming Soon). Future AI instructor-led lessons are not available yet.",
+    q: "What can I learn on GAHN AI?",
+    a: "Browse School Help subjects and example lessons in the free preview. Career Skills is coming soon. Live AI instruction is still in development.",
   },
   {
     q: "What is the AI instructor supposed to do?",
@@ -55,7 +55,7 @@ const faqs = [
   },
   {
     q: "Can I upload homework?",
-    a: "You can select or paste school material in a local-only School Help preview, but uploads, analysis, and AI teaching are not live. Browse example grades, subjects and lesson outlines now.",
+    a: "You can select or paste school material in a local-only School Help preview, but uploads, analysis, and AI teaching are not live. Browse example subjects and lesson outlines now.",
   },
   {
     q: "Is my learning data private?",
@@ -98,10 +98,10 @@ function Logo() {
 function AnnouncementBar() {
   return (
     <a
-      href="#learning-worlds"
+      href="#explore"
       className="flex min-h-[38px] items-center justify-center bg-[#05070B] px-5 text-center text-[13px] font-medium leading-5 text-white"
     >
-      School Help workspace preview. Career Skills coming soon.
+      School subjects to explore now. Career Skills coming next.
       <ArrowRight className="ml-2 h-3.5 w-3.5" />
     </a>
   );
@@ -224,7 +224,7 @@ function HeroProductPreview() {
         delay: 0.2,
         ease: [0.22, 1, 0.36, 1],
       }}
-className="relative mx-auto mt-16 w-full max-w-[760px] overflow-hidden rounded-[24px] border border-[#DCE6F5] bg-white shadow-[0_28px_80px_rgba(15,35,75,0.12)]"    >
+className="relative mx-auto mt-9 w-full max-w-[760px] overflow-hidden rounded-[24px] border border-[#DCE6F5] bg-white shadow-[0_28px_80px_rgba(15,35,75,0.12)]"    >
       <Image unoptimized width={1200} height={800}
         src="/learning-workspace-demo.png"
         alt="GAHN AI private instructor and Magic Canvas learning workspace"
@@ -236,7 +236,7 @@ className="relative mx-auto mt-16 w-full max-w-[760px] overflow-hidden rounded-[
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-white pb-24 pt-16 sm:pt-20">
+    <section className="relative overflow-hidden bg-white pb-12 pt-10 sm:pt-14">
       <div aria-hidden="true" className="sequence-hero-grid absolute inset-x-0 top-24 h-[620px]" />
 
       <div className={cx(shell, "relative")}>
@@ -249,36 +249,29 @@ function Hero() {
           <Eyebrow>Private AI instruction built around active learning</Eyebrow>
 
           <h1 className="mx-auto mt-3 text-[44px] font-semibold leading-[1.06] tracking-[-1.3px] text-black sm:text-[56px] sm:leading-[1.08] lg:text-[63px] lg:leading-[72px] lg:tracking-[-1.6px]">
-            Stop staring at confusing homework.
+            Learning built for what you want to become.
           </h1>
 
           <p className="mx-auto mt-5 max-w-[560px] text-[15.75px] font-normal leading-7 tracking-[-0.4px] text-black">
-            See how GAHN will help you bring class worksheets, Chromebook assignments, and lesson topics into one guided School Help workspace. Preview the experience now; live AI teaching is still in development.
+            Explore school subjects and preview a private AI instructor designed to teach, check understanding, and help you practice. Career Skills comes next.
           </p>
 
           <div className="mx-auto mt-6 max-w-[600px] rounded-2xl border border-[#BFD7FF] bg-[#F1F7FF] px-5 py-4 text-center">
-            <p className="text-base font-semibold text-[#0B1739]">GAHN AI is currently in development.</p>
-            <p className="mt-1 text-sm leading-6 text-[#344563]">Join early access by creating a free account. We will use your account email to let you know when the full AI learning experience launches.</p>
+            <p className="text-base font-semibold text-[#0B1739]">GAHN AI is in early-access preview.</p>
+            <p className="mt-1 text-sm leading-6 text-[#344563]">Explore topics now. Live AI lessons and classwork syncing are still being built.</p>
           </div>
-          <div className="mx-auto mt-7 flex min-h-[56px] w-full max-w-[376px] items-center rounded-full border border-[#E5E7EB] bg-white p-[10px] pl-5 shadow-sm">
-            <span className="min-w-0 flex-1 truncate text-left text-[13px] text-black">
-              Join early access
-            </span>
-            <Link
-              href="/signup" onClick={() => posthog.capture("signup_clicked", { location: "homepage" })}
-              className="inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-[#1F6BFF] px-5 text-[14px] font-medium leading-5 text-white transition-colors hover:bg-[#1858E0]"
-            >
+          <div className="mx-auto mt-6 flex flex-wrap justify-center gap-3">
+            <Link href="/school-help"
+              onClick={() => posthog.capture("school_preview_opened", { location: "homepage_hero" })}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#1F6BFF] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1858E0]">
+              Browse school subjects <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link href="/signup"
+              onClick={() => posthog.capture("signup_clicked", { location: "homepage_hero" })}
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#CCD9EC] bg-white px-6 py-3 text-sm font-semibold text-[#0B1739] hover:bg-[#F3F7FF]">
               Join early access
             </Link>
           </div>
-
-          <a
-            href="#learning-worlds"
-            className="mt-4 inline-flex items-center gap-2 text-[13px] font-medium text-[#1F6BFF]"
-          >
-            Explore Learning Worlds
-            <ArrowRight className="h-3.5 w-3.5" />
-          </a>
         </motion.div>
 
         <HeroProductPreview />
@@ -473,7 +466,7 @@ function LearningToolsPanel() {
     >
       <Image unoptimized width={1200} height={800}
         src="/dashboardui.png"
-        alt="GAHN AI learner dashboard with learning worlds, notes, study guides, progress, feedback, and assigned homework"
+        alt="GAHN AI dashboard with notes, study guides, progress, feedback, and assigned homework"
         className="block h-auto w-full"
       />
     </motion.div>
@@ -695,21 +688,76 @@ function HomeworkUploadUI() {
   );
 }
 
+function DifferenceSection() {
+  const strengths = [
+    {
+      title: "Teaching, not just answers",
+      text: "Planned AI instruction explains, asks questions, checks mistakes, re-teaches, and lets you practice before moving on.",
+    },
+    {
+      title: "Learn a subject or bring classwork",
+      text: "Choose lessons directly, or use the planned paper-photo, Chromebook file, screenshot and notes workflow.",
+    },
+    {
+      title: "One connected Magic Canvas",
+      text: "Planned space for examples, notes, homework help, practice, study guides, and saved mastery progress.",
+    },
+    {
+      title: "Adapts to how you learn",
+      text: "Future sessions will use answers and mistakes to choose targeted practice, review, and more useful explanations.",
+    },
+  ];
+  return (
+    <section id="difference" className="bg-white py-12 sm:py-16">
+      <div className={shell}>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#1677FF]">What makes GAHN different</p>
+        <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-[-0.04em] text-[#0B1739] sm:text-4xl">
+          Built for understanding, not another answer box.
+        </h2>
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-[#4D6078]">
+          The teaching loop we are building: <strong>Teach → Ask → Evaluate → Re-teach → Practice</strong>.
+        </p>
+        <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {strengths.map((item) => (
+            <div key={item.title} className="rounded-xl border border-[#E0E9F5] bg-[#FAFCFF] p-5">
+              <h3 className="text-base font-semibold text-[#0B1739]">{item.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-[#4D6078]">{item.text}</p>
+            </div>
+          ))}
+        </div>
+        <details className="mt-5 rounded-xl border border-[#E0E9F5] bg-white px-5 py-4">
+          <summary className="cursor-pointer text-sm font-semibold text-[#0B1739]">Planned study methods and learning tools</summary>
+          <p className="mt-3 text-sm leading-6 text-[#4D6078]">
+            Active recall, spaced repetition, Pomodoro focus blocks, deliberate practice, Feynman
+            explanations, Socratic questions, interleaving, worked examples, Cornell notes,
+            error notebooks, Kaizen and Hansei reflection, and dual coding. The instructor will
+            choose methods based on learner progress, without interrupting each lesson to name them.
+          </p>
+          <p className="mt-2 text-sm leading-6 text-[#4D6078]">
+            Paper and computer activities, private lesson records, mistakes to review, and adaptive
+            feedback are planned. Live instruction and automatic study-method selection are not active.
+          </p>
+        </details>
+      </div>
+    </section>
+  );
+}
+
 function WorldsSection() {
   return (
-    <section id="learning-worlds" className="scroll-mt-24 bg-[#F3F8FF] py-24 sm:py-32">
+    <section id="explore" className="scroll-mt-24 bg-[#F3F8FF] py-12 sm:py-16">
       <div className={shell}>
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
           <div>
             <span className="inline-flex rounded-full border border-[#CFE0F8] bg-white px-3 py-1 text-[12px] font-medium text-black">
-              Learning Worlds
+              Explore GAHN AI
             </span>
             <h2 className="mt-5 text-[34px] font-medium leading-[48px] tracking-[-0.9px] text-black sm:text-[36px]">
-              Start with the learning world that matches your goal.
+              Start with School Help. Career Skills comes next.
             </h2>
           </div>
           <p className="max-w-[540px] text-[15.75px] leading-7 text-black lg:justify-self-end">
-            Explore the School Help frontend now, without a signup. Career Skills is coming next. Interactive AI lessons, uploads and mastery tracking are not live.
+            Choose a school subject and preview lessons for free. Career Skills is coming soon. AI teaching is not live yet.
           </p>
         </div>
 
@@ -766,20 +814,7 @@ function WorldsSection() {
           </Link>
         </div>
 
-        <div className="mt-14 grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
-            <span className="inline-flex rounded-full border border-[#CFE0F8] bg-white px-3 py-1 text-[12px] font-medium text-black">
-              Homework help
-            </span>
-            <h3 className="mt-5 text-[30px] font-medium leading-[42px] tracking-[-0.8px] text-black">
-              Bring the assignment you already have.
-            </h3>
-            <p className="mt-4 max-w-[460px] text-[15px] leading-7 text-black">
-              Upload the material, tell GAHN the subject and grade, and use the instructor to work through the part you do not understand.
-            </p>
-          </div>
-          <HomeworkUploadUI />
-        </div>
+
       </div>
     </section>
   );
@@ -1012,14 +1047,8 @@ export default function Home() {
     <main id="top" className="sequence-marketing min-h-screen bg-white text-black">
       <SiteHeader />
       <Hero />
-      <TrustStrip />
-      <InstructionSection />
-      <ToolsSection />
-      <DarkPrinciplesSection />
-      <SystemSection />
+      <DifferenceSection />
       <WorldsSection />
-      <StepsSection />
-      <CapabilityGrid />
       <EarlyAccessVoices />
       <FaqSection />
       <ClosingCta />
