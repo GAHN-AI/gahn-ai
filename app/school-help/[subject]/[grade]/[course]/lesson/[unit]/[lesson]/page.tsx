@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getCourse, getGrade, getLesson, getSubject, getUnit } from "@/lib/schoolCourseCatalog";
+import { getCourse, getGrade, getLesson, getSubject, getUnit, schoolSlug } from "@/lib/schoolCourseCatalog";
 import ReferenceLessonWorkspace from "@/components/lessons/ReferenceLessonWorkspace";
 
 export default async function SchoolLessonOverview({params}:{
@@ -19,7 +19,7 @@ export default async function SchoolLessonOverview({params}:{
     <div className="mx-auto max-w-[1600px]"><ReferenceLessonWorkspace
       world="School Help" subject={course.title} unit={unit.title} lesson={lesson}
       backHref={courseHref} lessonCount={course.units.reduce((n,u)=>n+u.topics.length,0)}
-      sections={course.units.map(item=>({title:item.title,lessons:item.topics.map(topic=>({title:topic,current:item===unit&&topic===lesson}))}))}
+      sections={course.units.map(item=>({title:item.title,lessons:item.topics.map(topic=>({title:topic,current:item===unit&&topic===lesson,href:courseHref+"/lesson/"+schoolSlug(item.title)+"/"+schoolSlug(topic)}))}))}
       notice={subject.title+" · Grade "+grade+" · Example curriculum"}
     /></div>
   </main>;
