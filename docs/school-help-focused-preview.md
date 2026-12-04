@@ -1,3 +1,5 @@
+> **Superseded (December 4, 2026):** School Help now uses separate subject, grade, course, unit, lesson, and homework screens. See [school-help-navigation-20261204.md](./school-help-navigation-20261204.md) for the current experience. The material below documents the earlier all-in-one preview design.
+
 # GAHN AI School Help focused frontend preview (December 2026)
 
 ## Product scope
