@@ -239,7 +239,114 @@ export default function SchoolHelpPreview() {
           </p>
         </div>
 
-        <section aria-labelledby="class-sync-heading" className="overflow-hidden rounded-[24px] border border-[#DCE7F6] bg-white shadow-[0_12px_35px_rgba(11,23,57,0.04)]">
+        <section id="school-subjects" aria-labelledby="curriculum-heading" className="mt-8 scroll-mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.12fr)_minmax(320px,0.88fr)]">
+          <div className="min-w-0 rounded-[24px] border border-[#DCE7F6] bg-white p-5 shadow-[0_10px_30px_rgba(11,23,57,0.04)] sm:p-7">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#1677FF]"><BookOpen className="h-4 w-4" /> Explore school subjects</p>
+                <h2 id="curriculum-heading" className="mt-2 text-2xl font-bold tracking-tight">Select a subject, then choose a lesson</h2>
+              </div>
+              <span className="rounded-full bg-[#F0F6FF] px-3 py-1.5 text-xs font-semibold text-[#466688]">No upload needed</span>
+            </div>
+            <p className="mt-3 text-sm leading-6 text-[#5D708C]">Browse topics like a course library—no assignment needed.</p>
+            <div role="group" aria-label="Choose a school subject" className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {SCHOOL_SUBJECTS.map((item) => {
+                const Icon = SUBJECT_ICONS[item];
+                return (
+                  <button key={item} aria-pressed={subject === item} type="button"
+                    onClick={() => switchSubject(item)}
+                    className={`min-h-[112px] rounded-xl border p-3.5 text-left transition hover:-translate-y-0.5 ${subject === item
+                      ? "border-[#1677FF] bg-[#EAF3FF] shadow-[0_10px_22px_rgba(22,119,255,0.1)]"
+                      : "border-[#D9E5F4] bg-[#FBFDFF] hover:border-[#9FC1F2] hover:bg-[#F3F7FF]"}`}>
+                    <span className="mb-2 grid h-8 w-8 place-items-center rounded-lg bg-white text-[#1677FF]">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <span className="block text-sm font-bold leading-5 text-[#0B1739]">{item}</span>
+                    <span className="mt-1 block text-[11px] leading-4 text-[#647792]">{SCHOOL_SUBJECT_LIBRARY[item].summary}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <h3 className="mt-7 text-base font-bold text-[#223855]">{subject} lessons</h3>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              {availableUnits.map((unit) => (
+                <div key={`${subject}-${unit.title}`} className="rounded-xl border border-[#DDE8F5] bg-[#FBFCFE]">
+                  <div className="flex items-center justify-between gap-3 p-3 text-sm font-bold text-[#263B5C]">
+                    <span className="flex items-center gap-2"><Layers3 className="h-4 w-4 text-[#1677FF]" /> {unit.title}</span>
+                    <span className="text-xs font-medium text-[#6D7F99]">{unit.topics.length} lessons</span>
+                  </div>
+                  <div className="space-y-2 border-t border-[#E5EDF7] px-2 pb-2 pt-2">
+                    {unit.topics.map((topic) => (
+                      <button key={topic} type="button"
+                        onClick={() => { setSelectedLesson({ unit: unit.title, topic }); setPlan(null); }}
+                        aria-pressed={selectedLesson?.topic === topic && selectedLesson?.unit === unit.title}
+                        className={`flex w-full flex-wrap items-center justify-between gap-3 rounded-lg border px-3 py-3 text-left transition ${selectedLesson?.topic === topic && selectedLesson?.unit === unit.title
+                          ? "border-[#A8CAFF] bg-[#EDF5FF]" : "border-transparent bg-white hover:border-[#D0DFF4] hover:bg-[#F5F9FF]"}`}>
+                        <span className="flex min-w-0 items-center gap-2 text-sm font-semibold text-[#243D5D]">
+                          <ChevronRight className="h-4 w-4 shrink-0 text-[#1677FF]" /> {topic}
+                        </span>
+                        <span className="flex items-center gap-1.5 rounded-full bg-[#EEF2F7] px-2.5 py-1 text-[11px] font-semibold text-[#617089]">
+                          <span className="inline-block h-2.5 w-2.5 rounded-full border-2 border-[#91A4C1]" aria-hidden="true" /> 0% Mastered
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 text-xs leading-5 text-[#6F8098]">Example topics only. These do not replace your teacher’s curriculum or show real mastery.</p>
+          </div>
+
+          <div className="min-w-0 self-start rounded-[24px] border border-[#DCE7F6] bg-white p-5 shadow-[0_10px_30px_rgba(11,23,57,0.04)] sm:p-7 lg:sticky lg:top-6">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#1677FF]">
+              <ClipboardList className="h-4 w-4" /> Lesson Preview Placeholder
+            </div>
+            {selectedLesson ? (
+              <>
+                <h2 className="mt-3 text-2xl font-bold tracking-tight">{selectedLesson.topic}</h2>
+                <dl className="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-[#F4F8FE] p-4 text-sm">
+                  <div><dt className="text-xs text-[#6E7E95]">Subject</dt><dd className="font-bold">{subject}</dd></div>
+                  <div className="col-span-2"><dt className="text-xs text-[#6E7E95]">Unit</dt><dd className="font-bold">{selectedLesson.unit}</dd></div>
+                  <div className="col-span-2"><dt className="text-xs text-[#6E7E95]">Topic</dt><dd className="font-bold">{selectedLesson.topic}</dd></div>
+                </dl>
+                <h3 className="mt-6 text-sm font-bold">Your future 4-step lesson</h3>
+                <div aria-label="Future lesson steps" className="mt-3 grid grid-cols-2 gap-2">
+                  {steps.map((step, index) => (
+                    <div key={step} className="flex min-h-16 items-center gap-2 rounded-lg border border-[#D7E6F8] bg-[#F6F9FE] p-3">
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[#98BAEE] bg-white text-xs font-bold text-[#125DBF]">{index + 1}</span>
+                      <span className="text-xs font-semibold leading-4 text-[#294A75]">{step.slice(3)}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-6 min-h-[160px] rounded-xl border-2 border-dashed border-[#C7D8F0] bg-[linear-gradient(135deg,#F1F7FF,#FFFFFF)] p-5">
+                  <div className="flex items-center gap-2 text-[#1666D1]">
+                    <Layers3 className="h-5 w-5" /><span className="text-sm font-bold">Magic Canvas</span>
+                  </div>
+                  <p className="mt-4 text-sm leading-6 text-[#4B607C]">
+                    Interactive Magic Canvas lesson for <strong>{selectedLesson.topic}</strong> will load here.
+                    Join early access to unlock live sessions when they launch.
+                  </p>
+                  <span className="mt-4 inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#506B94]">Not connected yet</span>
+                </div>
+                <Link href="/signup" className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0B1739] px-4 py-3 text-sm font-bold text-white hover:bg-[#182A51]">
+                  Join early access <ArrowRight className="h-4 w-4" />
+                </Link>
+              </>
+            ) : (
+              <div className="mt-5 rounded-xl border border-dashed border-[#C8D8EE] bg-[#F7FAFF] p-6 text-center">
+                <BookOpen className="mx-auto h-9 w-9 text-[#1677FF]" aria-hidden="true" />
+                <h2 className="mt-3 text-lg font-bold">Select a lesson on the left</h2>
+                <p className="mt-2 text-sm leading-6 text-[#5A708B]">You'll see the subject, unit, four-step learning roadmap, and a Magic Canvas placeholder here.</p>
+              </div>
+            )}
+            <div className="mt-5 flex items-start gap-2 rounded-lg border border-[#DBE7F5] bg-[#FAFCFF] p-3 text-xs leading-5 text-[#697B94]">
+              <FileText className="mt-0.5 h-4 w-4 shrink-0" />
+              Mastery is shown as 0% because no lessons have been completed. No answers or uploaded files are saved in this preview.
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="class-sync-heading" className="mt-9 overflow-hidden rounded-[24px] border border-[#DCE7F6] bg-white shadow-[0_12px_35px_rgba(11,23,57,0.04)]">
           <div className="border-b border-[#E5EDF7] bg-[linear-gradient(105deg,#F1F7FF,#FFFFFF)] px-5 py-6 sm:px-7">
             <div className="flex items-center gap-2">
               <ScanLine className="h-5 w-5 text-[#1677FF]" aria-hidden="true" />
@@ -370,113 +477,7 @@ export default function SchoolHelpPreview() {
           </div>
         </section>
 
-        <section id="school-subjects" aria-labelledby="curriculum-heading" className="mt-8 scroll-mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.12fr)_minmax(320px,0.88fr)]">
-          <div className="min-w-0 rounded-[24px] border border-[#DCE7F6] bg-white p-5 shadow-[0_10px_30px_rgba(11,23,57,0.04)] sm:p-7">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#1677FF]"><BookOpen className="h-4 w-4" /> Explore school subjects</p>
-                <h2 id="curriculum-heading" className="mt-2 text-2xl font-bold tracking-tight">Select a subject, then choose a lesson</h2>
-              </div>
-              <span className="rounded-full bg-[#F0F6FF] px-3 py-1.5 text-xs font-semibold text-[#466688]">No upload needed</span>
-            </div>
-            <p className="mt-3 text-sm leading-6 text-[#5D708C]">Browse topics like a course library—no assignment needed.</p>
-            <div role="group" aria-label="Choose a school subject" className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {SCHOOL_SUBJECTS.map((item) => {
-                const Icon = SUBJECT_ICONS[item];
-                return (
-                  <button key={item} aria-pressed={subject === item} type="button"
-                    onClick={() => switchSubject(item)}
-                    className={`min-h-[112px] rounded-xl border p-3.5 text-left transition hover:-translate-y-0.5 ${subject === item
-                      ? "border-[#1677FF] bg-[#EAF3FF] shadow-[0_10px_22px_rgba(22,119,255,0.1)]"
-                      : "border-[#D9E5F4] bg-[#FBFDFF] hover:border-[#9FC1F2] hover:bg-[#F3F7FF]"}`}>
-                    <span className="mb-2 grid h-8 w-8 place-items-center rounded-lg bg-white text-[#1677FF]">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <span className="block text-sm font-bold leading-5 text-[#0B1739]">{item}</span>
-                    <span className="mt-1 block text-[11px] leading-4 text-[#647792]">{SCHOOL_SUBJECT_LIBRARY[item].summary}</span>
-                  </button>
-                );
-              })}
-            </div>
-            <h3 className="mt-7 text-base font-bold text-[#223855]">{subject} lessons</h3>
-            <div className="mt-5 space-y-3">
-              {availableUnits.map((unit, index) => (
-                <details key={`${subject}-${grade}-${unit.title}`} className="group rounded-xl border border-[#DDE8F5] bg-[#FBFCFE]" open={index === 0 ? true : undefined}>
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-sm font-bold text-[#263B5C]">
-                    <span className="flex items-center gap-2"><Layers3 className="h-4 w-4 text-[#1677FF]" /> {unit.title}</span>
-                    <span className="text-xs font-medium text-[#6D7F99]">{unit.topics.length} topics <ChevronRight className="ml-1 inline h-4 w-4 transition-transform group-open:rotate-90" /></span>
-                  </summary>
-                  <div className="space-y-2 border-t border-[#E5EDF7] px-3 pb-3 pt-3">
-                    {unit.topics.map((topic) => (
-                      <button key={topic} type="button"
-                        onClick={() => { setSelectedLesson({ unit: unit.title, topic }); setPlan(null); }}
-                        aria-pressed={selectedLesson?.topic === topic && selectedLesson?.unit === unit.title}
-                        className={`flex w-full flex-wrap items-center justify-between gap-3 rounded-lg border px-3 py-3 text-left transition ${selectedLesson?.topic === topic && selectedLesson?.unit === unit.title
-                          ? "border-[#A8CAFF] bg-[#EDF5FF]" : "border-transparent bg-white hover:border-[#D0DFF4] hover:bg-[#F5F9FF]"}`}>
-                        <span className="flex min-w-0 items-center gap-2 text-sm font-semibold text-[#243D5D]">
-                          <ChevronRight className="h-4 w-4 shrink-0 text-[#1677FF]" /> {topic}
-                        </span>
-                        <span className="flex items-center gap-1.5 rounded-full bg-[#EEF2F7] px-2.5 py-1 text-[11px] font-semibold text-[#617089]">
-                          <span className="inline-block h-2.5 w-2.5 rounded-full border-2 border-[#91A4C1]" aria-hidden="true" /> 0% Mastered
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </details>
-              ))}
-            </div>
-            <p className="mt-4 text-xs leading-5 text-[#6F8098]">Example units vary by middle/high school grade band. These do not replace your teacher's own curriculum or show real mastery.</p>
-          </div>
 
-          <div className="min-w-0 self-start rounded-[24px] border border-[#DCE7F6] bg-white p-5 shadow-[0_10px_30px_rgba(11,23,57,0.04)] sm:p-7 lg:sticky lg:top-6">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#1677FF]">
-              <ClipboardList className="h-4 w-4" /> Lesson Preview Placeholder
-            </div>
-            {selectedLesson ? (
-              <>
-                <h2 className="mt-3 text-2xl font-bold tracking-tight">{selectedLesson.topic}</h2>
-                <dl className="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-[#F4F8FE] p-4 text-sm">
-                  <div><dt className="text-xs text-[#6E7E95]">Grade</dt><dd className="font-bold">{grade}</dd></div>
-                  <div><dt className="text-xs text-[#6E7E95]">Subject</dt><dd className="font-bold">{subject}</dd></div>
-                  <div className="col-span-2"><dt className="text-xs text-[#6E7E95]">Unit</dt><dd className="font-bold">{selectedLesson.unit}</dd></div>
-                  <div className="col-span-2"><dt className="text-xs text-[#6E7E95]">Topic</dt><dd className="font-bold">{selectedLesson.topic}</dd></div>
-                </dl>
-                <h3 className="mt-6 text-sm font-bold">Your future 4-step lesson</h3>
-                <div aria-label="Future lesson steps" className="mt-3 grid grid-cols-2 gap-2">
-                  {steps.map((step, index) => (
-                    <div key={step} className="flex min-h-16 items-center gap-2 rounded-lg border border-[#D7E6F8] bg-[#F6F9FE] p-3">
-                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[#98BAEE] bg-white text-xs font-bold text-[#125DBF]">{index + 1}</span>
-                      <span className="text-xs font-semibold leading-4 text-[#294A75]">{step.slice(3)}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-6 min-h-[160px] rounded-xl border-2 border-dashed border-[#C7D8F0] bg-[linear-gradient(135deg,#F1F7FF,#FFFFFF)] p-5">
-                  <div className="flex items-center gap-2 text-[#1666D1]">
-                    <Layers3 className="h-5 w-5" /><span className="text-sm font-bold">Magic Canvas</span>
-                  </div>
-                  <p className="mt-4 text-sm leading-6 text-[#4B607C]">
-                    Interactive Magic Canvas lesson for <strong>{selectedLesson.topic}</strong> will load here.
-                    Join early access to unlock live sessions when they launch.
-                  </p>
-                  <span className="mt-4 inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#506B94]">Not connected yet</span>
-                </div>
-                <Link href="/signup" className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0B1739] px-4 py-3 text-sm font-bold text-white hover:bg-[#182A51]">
-                  Join early access <ArrowRight className="h-4 w-4" />
-                </Link>
-              </>
-            ) : (
-              <div className="mt-5 rounded-xl border border-dashed border-[#C8D8EE] bg-[#F7FAFF] p-6 text-center">
-                <BookOpen className="mx-auto h-9 w-9 text-[#1677FF]" aria-hidden="true" />
-                <h2 className="mt-3 text-lg font-bold">Select a lesson on the left</h2>
-                <p className="mt-2 text-sm leading-6 text-[#5A708B]">You'll see its grade, subject, unit, four-step learning roadmap, and a Magic Canvas placeholder here.</p>
-              </div>
-            )}
-            <div className="mt-5 flex items-start gap-2 rounded-lg border border-[#DBE7F5] bg-[#FAFCFF] p-3 text-xs leading-5 text-[#697B94]">
-              <FileText className="mt-0.5 h-4 w-4 shrink-0" />
-              Mastery is shown as 0% because no lessons have been completed. No grade, answer, or uploaded file is saved in this preview.
-            </div>
-          </div>
-        </section>
       </div>
       {showQr && <QrPreviewModal onClose={() => setShowQr(false)} />}
     </main>
