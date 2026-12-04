@@ -370,33 +370,35 @@ export default function SchoolHelpPreview() {
           </div>
         </section>
 
-        <section aria-labelledby="curriculum-heading" className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1.12fr)_minmax(320px,0.88fr)]">
+        <section id="school-subjects" aria-labelledby="curriculum-heading" className="mt-8 scroll-mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.12fr)_minmax(320px,0.88fr)]">
           <div className="min-w-0 rounded-[24px] border border-[#DCE7F6] bg-white p-5 shadow-[0_10px_30px_rgba(11,23,57,0.04)] sm:p-7">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#1677FF]"><BookOpen className="h-4 w-4" /> Pre-loaded curriculum map</p>
-                <h2 id="curriculum-heading" className="mt-2 text-2xl font-bold tracking-tight">Pick a lesson topic</h2>
+                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#1677FF]"><BookOpen className="h-4 w-4" /> Explore school subjects</p>
+                <h2 id="curriculum-heading" className="mt-2 text-2xl font-bold tracking-tight">Select a subject, then choose a lesson</h2>
               </div>
-              <label className="flex items-center gap-2 text-sm font-semibold text-[#43546F]">
-                Grade
-                <select aria-label="Select grade" value={grade}
-                  onChange={(event) => switchGrade(Number(event.target.value))}
-                  className="rounded-lg border border-[#C9D9ED] bg-white px-3 py-2 text-sm text-[#0B1739] outline-none focus:border-[#1677FF]">
-                  {SCHOOL_GRADES.map((item) => <option key={item} value={item}>Grade {item}</option>)}
-                </select>
-              </label>
+              <span className="rounded-full bg-[#F0F6FF] px-3 py-1.5 text-xs font-semibold text-[#466688]">No upload needed</span>
             </div>
-            <div role="tablist" aria-label="School subjects" className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {SCHOOL_SUBJECTS.map((item) => (
-                <button key={item} role="tab" aria-selected={subject === item} type="button"
-                  onClick={() => switchSubject(item)}
-                  className={`rounded-lg border px-3 py-2.5 text-sm font-semibold ${subject === item
-                    ? "border-[#1677FF] bg-[#1677FF] text-white"
-                    : "border-[#D9E5F4] bg-white text-[#526581] hover:bg-[#F3F7FF]"}`}>
-                  {item}
-                </button>
-              ))}
+            <p className="mt-3 text-sm leading-6 text-[#5D708C]">Browse topics like a course library—no assignment needed.</p>
+            <div role="group" aria-label="Choose a school subject" className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {SCHOOL_SUBJECTS.map((item) => {
+                const Icon = SUBJECT_ICONS[item];
+                return (
+                  <button key={item} aria-pressed={subject === item} type="button"
+                    onClick={() => switchSubject(item)}
+                    className={`min-h-[112px] rounded-xl border p-3.5 text-left transition hover:-translate-y-0.5 ${subject === item
+                      ? "border-[#1677FF] bg-[#EAF3FF] shadow-[0_10px_22px_rgba(22,119,255,0.1)]"
+                      : "border-[#D9E5F4] bg-[#FBFDFF] hover:border-[#9FC1F2] hover:bg-[#F3F7FF]"}`}>
+                    <span className="mb-2 grid h-8 w-8 place-items-center rounded-lg bg-white text-[#1677FF]">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <span className="block text-sm font-bold leading-5 text-[#0B1739]">{item}</span>
+                    <span className="mt-1 block text-[11px] leading-4 text-[#647792]">{SCHOOL_SUBJECT_LIBRARY[item].summary}</span>
+                  </button>
+                );
+              })}
             </div>
+            <h3 className="mt-7 text-base font-bold text-[#223855]">{subject} lessons</h3>
             <div className="mt-5 space-y-3">
               {availableUnits.map((unit, index) => (
                 <details key={`${subject}-${grade}-${unit.title}`} className="group rounded-xl border border-[#DDE8F5] bg-[#FBFCFE]" open={index === 0 ? true : undefined}>
