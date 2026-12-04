@@ -1,9 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 import TutorWorkspace from "@/components/courses/TutorWorkspace";
-import { getCourse, courseOverviewHref } from "@/lib/courses";
+import { getCourse } from "@/lib/courses";
 import { legacyCareerCurricula } from "@/lib/careerCurricula";
 import {
   getLearningSections,
@@ -79,31 +77,9 @@ export default async function LessonPage({
   return (
     <main
       id="main-content"
-      className="min-h-screen bg-[#F4F7FB] px-4 py-6 text-[#142B47] sm:px-6 lg:px-8"
+      className="min-h-screen bg-[#F4F7FB] px-3 py-4 text-[#142B47] sm:px-5"
     >
-      <div className="mx-auto max-w-[1320px]">
-        <header className="mb-8 flex items-center justify-between gap-4">
-          <Link
-            href={courseOverviewHref(course)}
-            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#536B86]"
-          >
-            <ArrowLeft aria-hidden="true" className="h-4 w-4" />
-            Back to course
-          </Link>
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-sm font-semibold"
-          >
-            <Image
-              src="/logo/favicon.png"
-              alt=""
-              width={28}
-              height={28}
-              className="rounded-full"
-            />
-            GAHN AI
-          </Link>
-        </header>
+      <div className="mx-auto max-w-[1600px]">
         <TutorWorkspace
           course={course}
           requestedLocked={locked}
