@@ -5,13 +5,14 @@ import Link from "next/link";
 import {
   ArrowLeft, ArrowRight, BookOpen, Camera, CheckCircle2, ChevronRight,
   ClipboardList, FileText, GraduationCap, Layers3, ScanLine, Search,
-  Smartphone, UploadCloud, X,
+  Smartphone, UploadCloud, X, Calculator, Atom, Landmark, Globe2,
+  Scale, Coins, Code2, Languages, Palette, HeartPulse, NotebookPen,
 } from "lucide-react";
 import {
-  SCHOOL_GRADES, SCHOOL_SUBJECTS, unitsForPreview,
+  SCHOOL_SUBJECTS, SCHOOL_SUBJECT_LIBRARY, unitsForPreview,
   type SchoolSubject,
 } from "@/lib/schoolPreviewCurriculum";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, DragEvent, ClipboardEvent } from "react";
 
 const GOALS = [
@@ -24,7 +25,6 @@ type Goal = (typeof GOALS)[number];
 type InputMode = "scan" | "upload" | "topic";
 type SelectedLesson = { unit: string; topic: string } | null;
 type PlanPreview = {
-  grade: number;
   subject: SchoolSubject;
   goal: Goal;
   source: string;
@@ -36,6 +36,14 @@ const steps = [
   "3. Mistake Check",
   "4. Mastery Check",
 ] as const;
+
+const SUBJECT_ICONS = {
+  Math: Calculator, English: BookOpen, Science: Atom, History: Landmark,
+  Geography: Globe2, "Civics & Government": Scale, Economics: Coins,
+  "Computer Science": Code2, "World Languages": Languages,
+  "Arts & Music": Palette, "Health & Physical Education": HeartPulse,
+  "Reading & Study Skills": NotebookPen,
+} as const;
 
 function mockQrSquare(row: number, col: number) {
   // A decorative QR-style grid only. It does not encode an upload URL.
@@ -124,7 +132,6 @@ function formatBytes(size: number) {
 export default function SchoolHelpPreview() {
   const [goal, setGoal] = useState<Goal>("Tonight's Homework");
   const [mode, setMode] = useState<InputMode>("upload");
-  const [grade, setGrade] = useState<number>(8);
   const [subject, setSubject] = useState<SchoolSubject>("Math");
   const [typedTopic, setTypedTopic] = useState("");
   const [notes, setNotes] = useState("");
@@ -135,7 +142,7 @@ export default function SchoolHelpPreview() {
   const [selectedLesson, setSelectedLesson] = useState<SelectedLesson>(null);
   const [plan, setPlan] = useState<PlanPreview | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const availableUnits = useMemo(() => unitsForPreview(subject, grade), [subject, grade]);
+  const availableUnits = unitsForPreview(subject);
 
   function acceptFile(file: File | null) {
     if (!file) return;
@@ -180,12 +187,6 @@ export default function SchoolHelpPreview() {
     setPlan(null);
   }
 
-  function switchGrade(next: number) {
-    setGrade(next);
-    setSelectedLesson(null);
-    setPlan(null);
-  }
-
   function previewPlan() {
     const topic = mode === "topic"
       ? typedTopic.trim() || selectedLesson?.topic || "Choose a topic to get started"
@@ -197,7 +198,7 @@ export default function SchoolHelpPreview() {
       : mode === "upload"
         ? pickedFile ? `Selected file: ${pickedFile.name}` : notes.trim() ? "Pasted notes (browser preview)" : "No file selected"
         : "Typed topic / curriculum";
-    setPlan({ grade, subject, goal, source, topic });
+    setPlan({ subject, goal, source, topic });
   }
 
   return (
@@ -226,11 +227,11 @@ export default function SchoolHelpPreview() {
             <span className="rounded-full bg-[#E4F0FF] px-2.5 py-1 text-[11px] tracking-normal text-[#165DB9]">Live Preview</span>
           </div>
           <h1 className="mt-4 text-3xl font-bold tracking-[-0.04em] sm:text-4xl">
-            Your classwork, one clear learning path.
+            School subjects, made easier to understand.
           </h1>
           <p className="mt-3 max-w-2xl text-base leading-7 text-[#465774]">
-            Bring paper worksheets, Chromebook assignments, or a topic from class.
-            Explore how a future private instructor will help you prepare for tomorrow.
+            Choose a subject and explore its lessons, or bring a paper worksheet or Chromebook assignment.
+            Preview how future guided learning will work.
           </p>
           <p className="mt-3 text-sm font-medium text-[#5F7090]">
             Frontend preview only: selections stay in this browser session. No uploads,
@@ -358,7 +359,7 @@ export default function SchoolHelpPreview() {
                 </div>
                 <p className="mt-2 text-sm leading-6 text-[#465D7E]">Here is how your selected class material would be organized before an interactive lesson begins.</p>
                 <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
-                  <div><dt className="text-xs text-[#617492]">Grade & Subject</dt><dd className="font-bold">Grade {plan.grade} · {plan.subject}</dd></div>
+                  <div><dt className="text-xs text-[#617492]">Subject</dt><dd className="font-bold">{plan.subject}</dd></div>
                   <div><dt className="text-xs text-[#617492]">Goal</dt><dd className="font-bold">{plan.goal}</dd></div>
                   <div><dt className="text-xs text-[#617492]">Topic</dt><dd className="break-words font-bold">{plan.topic}</dd></div>
                   <div><dt className="text-xs text-[#617492]">Source</dt><dd className="break-all font-bold">{plan.source}</dd></div>
