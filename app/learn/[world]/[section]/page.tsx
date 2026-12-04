@@ -22,6 +22,12 @@ const worldMeta = {
 export default async function LearningSectionPage({ params: routeParams }: { params: Promise<{ world: string; section: string }> }) {
   const params = await routeParams;
 
+  if (params.world === "school-help") {
+    if (params.section === "homework-upload") redirect("/school-help/homework");
+    const subject = params.section === "english-and-writing" ? "english" : params.section;
+    redirect(`/school-help/${subject}`);
+  }
+
   const section = getLearningSection(params.world, params.section);
   const available = isLearningWorldAvailable(params.world);
   const meta = worldMeta[params.world as keyof typeof worldMeta];
