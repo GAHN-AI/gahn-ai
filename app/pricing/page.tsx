@@ -27,7 +27,7 @@ const plans: Plan[] = [
     available: true,
     features: [
       "Free early-access account",
-      "Explore all five Learning Worlds",
+      "Preview School Help (Career Skills coming soon)",
       "Browse detailed skills and topic roadmaps",
       "Preview the instructor and Magic Canvas workspace",
       "Receive launch updates by email",
