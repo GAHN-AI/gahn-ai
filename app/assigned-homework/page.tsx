@@ -91,7 +91,7 @@ export default function AssignedHomeworkPage() {
             Assigned homework
           </h1>
           <p className="mt-4 max-w-[650px] text-[15px] leading-7 text-[#34363D]">
-            This page is reserved for independent practice assigned by a School Help AI instructor after a lesson. Notes remain available across every learning world.
+            This page is reserved for independent practice assigned by a School Help AI instructor after a lesson. Your notes remain available in your account.
           </p>
         </div>
 
@@ -107,7 +107,7 @@ export default function AssignedHomeworkPage() {
               </div>
               <h2 className="mt-5 text-xl font-semibold text-[#1D1E24]">No assigned homework yet</h2>
               <p className="mt-2 max-w-[620px] text-sm leading-6 text-[#4F515A]">
-                Assignments saved by your School Help instructor will appear here. Return to your dashboard to choose a learning world.
+                Assignments saved by your School Help instructor will appear here. Return to your dashboard to explore School Help.
               </p>
             </>
           ) : (
