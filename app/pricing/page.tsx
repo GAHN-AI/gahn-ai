@@ -23,13 +23,13 @@ const plans: Plan[] = [
     name: "Free Plan",
     price: "$0",
     description:
-      "Create a free early-access account, browse the Learning Worlds, and see what GAHN is developing.",
+      "Preview School Help subjects and topic cards for free. Career Skills is coming soon.",
     available: true,
     features: [
       "Free early-access account",
       "Preview School Help (Career Skills coming soon)",
-      "Browse detailed skills and topic roadmaps",
-      "Preview the instructor and Magic Canvas workspace",
+      "Browse Math, English, Science, History and more subjects",
+      "Preview classwork inputs and the future Magic Canvas",
       "Receive launch updates by email",
     ],
   },
@@ -38,11 +38,11 @@ const plans: Plan[] = [
     name: "Learner Plus",
     price: "$29",
     description:
-      "Add live AI instruction, homework help, mastery checks, and stronger study tools.",
+      "Planned School Help tutoring for school subjects, homework, and test preparation.",
     available: false,
     featured: true,
     features: [
-      "Everything in Free Plan",
+      "School Help subject lessons and homework support",
       "Live AI instructor minutes to be finalized before launch",
       "Real time voice conversations with your AI instructor",
       "Adaptive re teaching when you are still confused",
@@ -57,14 +57,14 @@ const plans: Plan[] = [
     name: "Mastery",
     price: "$79",
     description:
-      "For learners who want more instructor time and deeper tools for difficult material.",
+      "Planned advanced School Help with more tutor time and deeper subject practice.",
     available: false,
     features: [
       "Everything in Learner Plus",
       "Extended live instructor usage (final allowance pending)",
       "Advanced Magic Canvas tools",
-      "Code workspace for technical lessons",
-      "Browser assisted learning workspace",
+      "Extra practice for math, science, reading, and writing",
+      "Guided quiz and test preparation",
       "Advanced file and document analysis",
       "Deeper learner memory across sessions",
       "Advanced progress and mastery analytics",
@@ -75,23 +75,24 @@ const plans: Plan[] = [
     name: "Career Pro",
     price: "$149",
     description:
-      "Career focused learning with projects, simulations, interview practice, and professional tools.",
+      "Coming later with Career Skills: guided career programs, projects, and practice for real work.",
     available: false,
     features: [
-      "Everything in Mastery",
+      "Career Skills programs (coming later)",
       "Career-focused live instructor usage (final allowance pending)",
       "Structured career programs",
       "Portfolio and project based learning",
       "Career simulations for real work scenarios",
       "Mock interview practice",
       "Training with professional tools used on the job",
-      "Certificates for completed career programs",
+      "Progress records for career practice (planned)",
     ],
   },
 ];
 
 const comparisonRows = [
-  ["Learning World and curriculum previews", "Included", "Included", "Included", "Included"],
+  ["School Help subject and topic previews", "Included", "Included", "Included", "Included"],
+  ["Career Skills", "Coming Soon", "Coming Soon", "Coming Soon", "Planned for launch"],
   ["Interactive lessons", "Not launched", "Planned", "Planned", "Planned"],
   ["Included AI tutor minutes per billing month", "Not included", "To be announced", "To be announced", "To be announced"],
   ["Maximum duration per live tutor session", "Not included", "To be announced", "To be announced", "To be announced"],
@@ -272,10 +273,10 @@ export default function PricingPage() {
         <div className="mx-auto max-w-5xl px-5 pb-10 pt-14 text-center sm:px-8 sm:pt-16">
           <p className="text-sm font-black text-[#1677FF]">GAHN AI PRICING</p>
           <h1 className="mx-auto mt-3 max-w-3xl text-4xl font-black tracking-[-0.045em] text-[#0B1739] sm:text-5xl">
-            Choose the learning plan that fits you
+            School Help plans. Career Skills later.
           </h1>
           <p className="mx-auto mt-5 max-w-3xl text-base font-medium leading-7 text-black">
-            Early access is free. Interactive lessons and paid plans are not launched yet. Before subscriptions open, each paid tier will clearly show its included tutor minutes per billing month and the maximum length of one live session.
+            School Help topics are free to preview now. Paid AI tutoring and Career Skills are not launched. Prices, included tutor minutes, and session limits will be confirmed before checkout opens.
           </p>
         </div>
       </section>
@@ -307,7 +308,7 @@ export default function PricingPage() {
               See exactly what changes between plans
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-black">
-              Paid plans are previews, not purchasable subscriptions. Monthly tutor-minute allowances, individual session limits and any overage policy will be published before checkout is enabled.
+              Plans are previews, not purchasable subscriptions. School Help comes first; Career Skills will be offered later. Tutor allowances and final prices will be confirmed before launch.
             </p>
           </div>
 
@@ -354,7 +355,7 @@ export default function PricingPage() {
               One learning system
             </p>
             <h2 className="mt-3 text-3xl font-black tracking-[-0.035em]">
-              Explore GAHN AI before interactive lessons launch.
+              Explore School Help before AI lessons launch.
             </h2>
             <p className="mt-4 text-base leading-7 text-white">
               Paid AI instructor plans are coming later. The full learning experience is still in development.
