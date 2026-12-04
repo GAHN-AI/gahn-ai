@@ -4,7 +4,7 @@ import SchoolHelpPreview from "@/components/school/SchoolHelpPreview";
 export const metadata: Metadata = {
   title: "School Help Preview | GAHN AI",
   description:
-    "Preview GAHN AI School Help. Explore school subjects, choose your study goal, and see mock paper, Chromebook, and lesson workspace tools. No live AI sessions yet.",
+    "Explore GAHN AI School Help subjects using photo cards, choose your grade and course, and browse upcoming units and lessons. Upload Homework has its own separate preview page.",
 };
 
 export default function SchoolHelpPage() {
