@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 
-import { BookWorldIcon, BrainWorldIcon, CareerWorldIcon, KnowledgeWorldIcon, SchoolWorldIcon } from "@/components/brand/WorldIcons";
+import { CareerWorldIcon, SchoolWorldIcon } from "@/components/brand/WorldIcons";
 
 
 import Link from "next/link";
@@ -23,39 +23,20 @@ const navLinks = [
 
 const worlds = [
   {
-    slug: "career-skills",
-    title: "Career Skills",
-    description:
-      "Digital career paths from online support and design to high-skill software, AI, finance, and business roles.",
-    icon: CareerWorldIcon,
-  },
-  {
     slug: "school-help",
     title: "School Help",
+    status: "Live Preview",
     description:
-      "Math, science, English, reading, study skills, and guided homework help.",
+      "Sync today's classwork, paper worksheets, or study guides and master what your teacher covered before tomorrow.",
     icon: SchoolWorldIcon,
   },
   {
-    slug: "brain-development",
-    title: "Brain Development",
+    slug: "career-skills",
+    title: "Career Skills",
+    status: "Coming Soon",
     description:
-      "Memory, focus, reasoning, discipline, habits, and learning performance.",
-    icon: BrainWorldIcon,
-  },
-  {
-    slug: "general-knowledge",
-    title: "General Knowledge",
-    description:
-      "History, technology, science, economics, geography, culture, and life skills.",
-    icon: KnowledgeWorldIcon,
-  },
-  {
-    slug: "book-intelligence",
-    title: "Book Intelligence",
-    description:
-      "Book summaries, key lessons, chapter breakdowns, vocabulary, quizzes, and analysis.",
-    icon: BookWorldIcon,
+      "Guided, hands-on paths for software, AI, finance, and digital careers—unlocking next.",
+    icon: CareerWorldIcon,
   },
 ];
 
@@ -66,7 +47,7 @@ const faqs = [
   },
   {
     q: "What are the learning worlds?",
-    a: "The homepage previews all five Learning Worlds. Create an account, then open your dashboard to explore Career Skills, School Help, Brain Development, General Knowledge, and Book Intelligence. Instructor-led sessions are still in development.",
+    a: "GAHN currently previews two Learning Worlds: School Help (frontend-only Live Preview) and Career Skills (Coming Soon). Future AI instructor-led lessons are not available yet.",
   },
   {
     q: "What is the AI instructor supposed to do?",
@@ -74,7 +55,7 @@ const faqs = [
   },
   {
     q: "Can I upload homework?",
-    a: "Homework uploads and analysis are paused during early access. The planned School Help experience will guide learners through their own attempts and explanations. Create an account to browse the subject and grade-level plans from your dashboard.",
+    a: "You can select or paste school material in a local-only School Help preview, but uploads, analysis, and AI teaching are not live. Browse example grades, subjects and lesson outlines now.",
   },
   {
     q: "Is my learning data private?",
@@ -120,7 +101,7 @@ function AnnouncementBar() {
       href="#learning-worlds"
       className="flex min-h-[38px] items-center justify-center bg-[#05070B] px-5 text-center text-[13px] font-medium leading-5 text-white"
     >
-      Five learning worlds. One private AI learning system.
+      School Help workspace preview. Career Skills coming soon.
       <ArrowRight className="ml-2 h-3.5 w-3.5" />
     </a>
   );
@@ -268,11 +249,11 @@ function Hero() {
           <Eyebrow>Private AI instruction built around active learning</Eyebrow>
 
           <h1 className="mx-auto mt-3 text-[44px] font-semibold leading-[1.06] tracking-[-1.3px] text-black sm:text-[56px] sm:leading-[1.08] lg:text-[63px] lg:leading-[72px] lg:tracking-[-1.6px]">
-            Learning built for what you want to become.
+            Stop staring at confusing homework.
           </h1>
 
           <p className="mx-auto mt-5 max-w-[560px] text-[15.75px] font-normal leading-7 tracking-[-0.4px] text-black">
-            Explore five Learning Worlds and preview an AI instructor experience being developed to teach, check understanding, and adapt when you get stuck.
+            See how GAHN will help you bring class worksheets, Chromebook assignments, and lesson topics into one guided School Help workspace. Preview the experience now; live AI teaching is still in development.
           </p>
 
           <div className="mx-auto mt-6 max-w-[600px] rounded-2xl border border-[#BFD7FF] bg-[#F1F7FF] px-5 py-4 text-center">
@@ -308,11 +289,8 @@ function Hero() {
 
 function TrustStrip() {
   const items = [
-    "Career Skills",
-    "School Help",
-    "Brain Development",
-    "General Knowledge",
-    "Book Intelligence",
+    "School Help · Live Preview",
+    "Career Skills · Coming Soon",
   ];
 
   return (
@@ -731,38 +709,48 @@ function WorldsSection() {
             </h2>
           </div>
           <p className="max-w-[540px] text-[15.75px] leading-7 text-black lg:justify-self-end">
-            Create a free account and sign in to open Learning Worlds from your dashboard. These five cards are previews only; interactive AI lessons are still in development.
+            Explore the School Help frontend now, without a signup. Career Skills is coming next. Interactive AI lessons, uploads and mastery tracking are not live.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
           {worlds.map((world, index) => {
             const Icon = world.icon;
+            const content = (
+              <div className="h-full rounded-xl bg-white p-6 shadow-[0_0_0_1px_rgba(31,107,255,0.14)]">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="grid h-11 w-11 place-items-center rounded-lg bg-[#EAF3FF] text-[#1677FF]">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <span className={world.slug === "school-help"
+                    ? "rounded-full border border-[#B8D7FF] bg-[#EFF6FF] px-3 py-1 text-[11px] font-semibold text-[#145DBA]"
+                    : "rounded-full border border-[#D9E1EA] bg-[#F6F8FA] px-3 py-1 text-[11px] font-semibold text-[#596C84]"}>
+                    {world.status}
+                  </span>
+                </div>
+                <h3 className="mt-5 text-[20px] font-semibold text-[#0B1739]">{world.title}</h3>
+                <p className="mt-2 max-w-[480px] text-[14px] leading-6 text-[#35455D]">
+                  {world.description}
+                </p>
+                <p className={world.slug === "school-help"
+                  ? "mt-6 inline-flex items-center gap-2 text-[13px] font-semibold text-[#1677FF]"
+                  : "mt-6 text-[13px] font-medium text-[#6A7D91]"}>
+                  {world.slug === "school-help" ? <>Open School Help preview <ArrowRight className="h-4 w-4" /></> : "Career lessons are not open yet"}
+                </p>
+              </div>
+            );
             return (
-              <motion.div
-                key={world.slug}
-                initial={{ opacity: 0, y: 24 }}
+              <motion.div key={world.slug} initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.5, delay: index * 0.06 }}
-              >
-                <div className="h-full rounded-lg bg-white p-6 shadow-[0_0_0_1px_rgba(31,107,255,0.14)]">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="grid h-11 w-11 place-items-center rounded-lg bg-[#EAF3FF] text-[#1677FF]">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <span className="rounded-full bg-[#F3F8FF] px-3 py-1 text-[11px] font-semibold text-[#456282]">
-                      Account required
-                    </span>
-                  </div>
-                  <h3 className="mt-5 text-[20px] font-medium text-black">{world.title}</h3>
-                  <p className="mt-2 max-w-[420px] text-[14px] leading-6 text-black">
-                    {world.description}
-                  </p>
-                  <p className="mt-5 text-[12px] font-medium text-[#526880]">
-                    Available from your dashboard after signup
-                  </p>
-                </div>
+                transition={{ duration: 0.5, delay: index * 0.06 }}>
+                {world.slug === "school-help" ? (
+                  <Link href="/school-help"
+                    onClick={() => posthog.capture("school_preview_opened", { location: "homepage_learning_worlds" })}
+                    className="block h-full rounded-xl outline-offset-4 transition hover:-translate-y-1 hover:shadow-[0_16px_32px_rgba(31,107,255,0.11)]">
+                    {content}
+                  </Link>
+                ) : <div aria-label="Career Skills coming soon" className="h-full cursor-default opacity-90">{content}</div>}
               </motion.div>
             );
           })}
@@ -774,7 +762,7 @@ function WorldsSection() {
             onClick={() => posthog.capture("signup_clicked", { location: "learning_worlds" })}
             className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#1677FF] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0E63E8]"
           >
-            Sign up to access Learning Worlds
+            Join early access for launch updates
           </Link>
         </div>
 
@@ -800,7 +788,7 @@ function WorldsSection() {
 function StepsSection() {
   const steps = [
     ["Join early access", "Create a free account for launch updates."],
-    ["Explore a learning world", "Browse planned topics and career paths."],
+    ["Explore School Help", "Browse class topics and the preview workspace."],
     ["Preview the workspace", "See the future instructor and Magic Canvas layout."],
     ["Get launch updates", "Return when interactive AI lessons are ready."],
   ];
@@ -870,7 +858,7 @@ function CapabilityGrid() {
           Everything you need to keep your work organized.
         </h2>
         <p className="mt-5 max-w-[560px] text-[15.75px] leading-7 text-black">
-          Save useful work, return to practice, and keep study materials in the same place as your learning worlds.
+          Preview how classwork, practice, and study materials will eventually stay in one School Help workspace.
         </p>
 
         <div className="mt-12 grid gap-4 md:grid-cols-2">
