@@ -1,7 +1,7 @@
 # GAHN AI School Help focused frontend preview (December 2026)
 
 ## Product scope
-- **School Help** is the only publicly clickable Learning World. Badge: Live Preview (UI only).
+- **School Help** is the only publicly clickable subject area. Badge: Live Preview (UI only).
 - **Career Skills** remains visible as Coming Soon; there is no clickable lesson card.
 - Brain Development, General Knowledge, and Book Intelligence are hidden from homepage/dashboard. Their existing curriculum source and user data were *not deleted*.
 - Both public and signed-in users can open `/school-help` from homepage/dashboard. The older world directory redirects `/learn/school-help` there.
@@ -16,9 +16,9 @@
 - All topics show **0% Mastered** mock progress; selecting a topic shows a four-stage roadmap and nonfunctional Magic Canvas placeholder.
 
 ## Test checklist
-1. Visit `/` unauthenticated. Exactly two Learning World cards should appear: School Help / Live Preview (clickable) and Career Skills / Coming Soon (nonclickable).
-2. Click School Help. Open `/school-help` without any login. Change grade 6 to 12 and switch among the four subjects. Ensure the curriculum updates appropriately.
-3. Open every unit and select a lesson. Check its grade, subject, unit and topic appear in the static preview panel, alongside 0% Mastered, roadmap, Magic Canvas notice.
+1. Visit `/` unauthenticated. Exactly two subject area cards should appear: School Help / Live Preview (clickable) and Career Skills / Coming Soon (nonclickable).
+2. Click School Help. Open `/school-help` without any login. Switch among all 12 subject cards. Ensure four unit cards and clickable topics appear for each. No grade selector should appear.
+3. Open every unit and select a lesson. Check its subject, unit and topic appear in the static preview panel, alongside 0% Mastered, roadmap, Magic Canvas notice.
 4. Select each goal and input mode. QR preview must state that it is **not scannable**.
 5. Choose a PDF/image and paste text or image into the Chromebook form; check only local confirmation is shown. Refresh to confirm nothing persisted. Reject unsupported types and files over 20 MB.
 6. Choose a goal, select a lesson and click Preview Lesson Plan; verify the selection summary.

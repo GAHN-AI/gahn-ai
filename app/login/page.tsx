@@ -221,7 +221,7 @@ export default function LoginPage() {
             </h1>
 
             <p className="mt-6 max-w-xl text-lg leading-8 text-black">
-              Return to your dashboard, browse the upcoming Learning Worlds and
+              Return to your dashboard, browse the School Help subjects and
               review any previously saved learning notes or progress.
             </p>
 
@@ -260,7 +260,7 @@ export default function LoginPage() {
             </h2>
 
             <p className="mt-3 text-sm leading-6 text-black sm:text-base">
-              Access your early-access dashboard, Learning Worlds and account settings.
+              Access your early-access dashboard, School Help previews and account settings.
             </p>
 
             <button

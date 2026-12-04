@@ -146,11 +146,11 @@ export default async function LearningWorldPage({ params: routeParams }: { param
       <header className="border-b border-[#E7E7EA] bg-white">
         <div className="mx-auto flex min-h-[68px] max-w-[1320px] flex-wrap items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
           <Link
-            href="/#learning-worlds"
+            href="/#explore"
             className="inline-flex items-center gap-2 text-sm font-medium text-[#1D1E24]"
           >
             <ArrowLeft className="h-4 w-4" />
-            All Learning Worlds
+            Explore GAHN
           </Link>
 
           <div className="flex items-center gap-3">
@@ -187,7 +187,7 @@ export default async function LearningWorldPage({ params: routeParams }: { param
 
         {available && (
           <div className="mt-7 rounded-xl border border-[#D7E3F2] bg-[#F1F7FF] p-5 text-sm leading-6 text-[#40536D]">
-            <p className="font-semibold text-[#0B1739]">Learning World preview</p>
+            <p className="font-semibold text-[#0B1739]">Curriculum preview</p>
             <p className="mt-1">You can explore subjects and skill roadmaps today. Interactive AI lessons and the video instructor will be available after launch.</p>
           </div>
         )}

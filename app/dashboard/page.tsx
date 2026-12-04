@@ -124,7 +124,7 @@ function WorldPreview({
       <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-white/80">
-            Learning world
+            Learning area
           </p>
           <p className="mt-1 truncate text-base font-semibold text-white">{title}</p>
         </div>
@@ -324,7 +324,7 @@ export default function DashboardPage() {
             <input
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search learning worlds"
+              placeholder="Search School Help or Career Skills"
               className="h-10 w-full rounded-lg border border-[#DEDFE4] bg-white pl-9 pr-3 text-sm outline-none transition placeholder:text-[#9698A1] focus:border-[#A9C9FF] focus:ring-2 focus:ring-[#EAF2FF]"
             />
           </div>
@@ -465,7 +465,7 @@ export default function DashboardPage() {
                   </span>
                   <span>
                     <span className="block text-sm font-semibold text-[#1D1E24]">
-                      Browse learning worlds
+                      Explore subjects
                     </span>
                     <span className="mt-0.5 block text-xs text-[#6C6D75]">
                       School Help preview or Career Skills coming soon
@@ -520,7 +520,7 @@ export default function DashboardPage() {
                       : "text-[#5C5E66] hover:bg-[#F6F6F8]"
                   }`}
                 >
-                  Learning worlds
+                  Explore
                 </button>
                 <button
                   type="button"
@@ -570,7 +570,7 @@ export default function DashboardPage() {
                   {filteredWorlds.length === 0 && (
                     <div className="mt-8 rounded-xl border border-dashed border-[#D9DADE] bg-[#FAFAFB] p-8 text-center">
                       <p className="text-sm font-semibold text-[#1D1E24]">
-                        No learning world matches “{searchQuery}”.
+                        No subject area matches “{searchQuery}”.
                       </p>
                       <button
                         type="button"
@@ -612,7 +612,7 @@ export default function DashboardPage() {
                         No lesson started yet
                       </h3>
                       <p className="mt-2 text-sm leading-6 text-[#6C6D75]">
-                        Explore a learning world and preview the upcoming lesson workspace.
+                        Explore School Help topics and preview the upcoming lesson workspace.
                       </p>
                     </button>
                   )}

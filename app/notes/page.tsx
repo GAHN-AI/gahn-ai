@@ -175,7 +175,7 @@ export default function NotesPage() {
                   <BookOpen className="mx-auto h-8 w-8 text-[#1677FF]" />
                   <h2 className="mt-3 text-lg font-extrabold">No notes yet</h2>
                   <p className="mt-2 text-sm leading-6 text-black">
-                    Notes saved during your lessons will appear here automatically. Return to your dashboard to choose any learning world.
+                    Notes saved during your lessons will appear here automatically. Return to your dashboard to explore School Help subjects.
                   </p>
 
                 </div>

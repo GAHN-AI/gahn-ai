@@ -48,7 +48,7 @@ export async function sendWelcome(user: User) {
         <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:32px;color:#0B1739">
           <h1>Welcome to GAHN AI</h1>
           <p>Hi ${safeName},</p>
-          <p>Your free early-access account is ready. Log in to explore GAHN's Learning Worlds and planned features. Interactive AI lessons are still in development, and we will email you when the full learning experience launches.</p>
+          <p>Your free early-access account is ready. Log in to explore GAHN's School Help preview and planned features. Interactive AI lessons are still in development, and we will email you when the full learning experience launches.</p>
           <p><a href="${SITE_URL}/login" style="display:inline-block;background:#1677FF;color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px">Log in to GAHN AI</a></p>
         </div>
       `,
