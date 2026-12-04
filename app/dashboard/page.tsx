@@ -570,7 +570,7 @@ export default function DashboardPage() {
                   {filteredWorlds.length === 0 && (
                     <div className="mt-8 rounded-xl border border-dashed border-[#D9DADE] bg-[#FAFAFB] p-8 text-center">
                       <p className="text-sm font-semibold text-[#1D1E24]">
-                        No learning world matches “{searchQuery}”.
+                        No subject area matches “{searchQuery}”.
                       </p>
                       <button
                         type="button"
@@ -612,7 +612,7 @@ export default function DashboardPage() {
                         No lesson started yet
                       </h3>
                       <p className="mt-2 text-sm leading-6 text-[#6C6D75]">
-                        Explore a learning world and preview the upcoming lesson workspace.
+                        Explore School Help topics and preview the upcoming lesson workspace.
                       </p>
                     </button>
                   )}
