@@ -135,44 +135,50 @@ function course(title: string, summary: string, imageUrl: string, units: readonl
 export function getCourses(subject: SubjectCardData, grade: Grade): CoursePreview[] {
   const highSchool = grade >= 9;
   if (subject.title === "Science") {
-    if (!highSchool) return [
-      course("Life Science", "Cells, organisms, ecosystems and living systems.", photos.Science, scienceMiddle.slice(0, 2)),
-      course("Physical Science", "Matter, forces, energy and motion.", photos.Science, scienceMiddle.slice(2)),
-      course("Earth & Space Science", "Explore Earth, weather, climate and space.", photos.Geography, earthScience),
-    ];
-    return [
-      course("High School Biology", "Ecology, cells, genetics, evolution and biological systems.", photos.Science, highSchoolBiology),
-      course("Chemistry", "Atoms, reactions, chemical equations and matter.", photos.Science, chemistry),
-      course("Physics", "Motion, forces, energy, waves and electricity.", photos.Science, physics),
-      course("Earth & Environmental Science", "Earth systems, climate and the environment.", photos.Geography, earthScience),
-    ];
+    const life = course("Life Science", "Cells, organisms, and ecosystems.", photos.Science, scienceMiddle.slice(0, 2));
+    const physical = course("Physical Science", "Matter, energy, and motion.", photos.Science, scienceMiddle.slice(2));
+    const earth = course("Earth & Space Science", "Earth, weather, and space.", photos.Geography, earthScience);
+    const biology = course("High School Biology", "Ecology, cells, genetics, evolution and biological systems.", photos.Science, highSchoolBiology);
+    const chem = course("Chemistry", "Atoms, reactions, chemical equations and matter.", photos.Science, chemistry);
+    const phys = course("Physics", "Motion, forces, energy, waves and electricity.", photos.Science, physics);
+    const environmental = course("Earth & Environmental Science", "Earth systems, climate and the environment.", photos.Geography, earthScience);
+    if (grade === 6) return [life, earth];
+    if (grade === 7) return [life, physical, earth];
+    if (grade === 8) return [physical, life, earth];
+    if (grade === 9) return [biology, environmental];
+    if (grade === 10) return [biology, chem, environmental];
+    if (grade === 11) return [physics, chem, biology];
+    return [biology, chem, phys, environmental];
   }
   if (subject.title === "Math") {
-    return highSchool
-      ? [
-        course("Algebra I", "Equations, functions and graphing.", photos.Math, algebra),
-        course("Geometry", "Shapes, reasoning, measurement and proofs.", photos.Math, geometry),
-        course("Algebra II", "Advanced equations, functions and patterns.", photos.Math, [...algebra.slice(2), ...precalculus.slice(0, 2)]),
-        course("Precalculus & Trigonometry", "Functions, trigonometry and sequences.", photos.Math, precalculus),
-      ]
-      : [
-        course("Numbers & Pre-Algebra", "Fractions, ratios, expressions and problem solving.", photos.Math, SCHOOL_SUBJECT_LIBRARY.Math.units.slice(0, 2)),
-        course("Geometry", "Angles, shapes, measurements and reasoning.", photos.Math, geometry.slice(0, 3)),
-        course("Data & Probability", "Graphs, statistics and probability.", photos.Math, [SCHOOL_SUBJECT_LIBRARY.Math.units[3]]),
-      ];
+    const pre = course("Numbers & Pre-Algebra", "Fractions, ratios, expressions and problem solving.", photos.Math, SCHOOL_SUBJECT_LIBRARY.Math.units.slice(0, 2));
+    const midGeo = course("Geometry Basics", "Angles, shapes and measurements.", photos.Math, geometry.slice(0, 3));
+    const data = course("Data & Probability", "Graphs, statistics and probability.", photos.Math, [SCHOOL_SUBJECT_LIBRARY.Math.units[3]]);
+    const algebraOne = course("Algebra I", "Equations, functions and graphing.", photos.Math, algebra);
+    const geo = course("Geometry", "Shapes, reasoning, measurement and proofs.", photos.Math, geometry);
+    const algebraTwo = course("Algebra II", "Advanced equations, functions and patterns.", photos.Math, [...algebra.slice(2), ...precalculus.slice(0, 2)]);
+    const preCalc = course("Precalculus & Trigonometry", "Functions, trigonometry and sequences.", photos.Math, precalculus);
+    if (grade === 6) return [pre, midGeo, data];
+    if (grade === 7) return [pre, data, midGeo];
+    if (grade === 8) return [algebraOne, midGeo, data];
+    if (grade === 9) return [algebraOne, geo];
+    if (grade === 10) return [geo, algebraTwo, algebraOne];
+    if (grade === 11) return [algebraTwo, preCalc, geo];
+    return [preCalc, algebraTwo, data];
   }
   if (subject.title === "History") {
-    return highSchool
-      ? [
-        course("U.S. History", "From the founding of the nation to today.", photos.History, usHistory),
-        course("World History", "Major changes, civilizations, and world events.", photos.History, worldHistory),
-        course("Historical Research", "Sources, context, evidence and interpretation.", photos.History, [SCHOOL_SUBJECT_LIBRARY.History.units[3]]),
-      ]
-      : [
-        course("Early U.S. History", "Founding, expansion and change.", photos.History, usHistory.slice(0, 2)),
-        course("World Civilizations", "Societies, trade, empires and historical change.", photos.History, worldHistory.slice(0, 2)),
-        course("Understanding History", "Primary sources, timelines and evidence.", photos.History, [SCHOOL_SUBJECT_LIBRARY.History.units[3]]),
-      ];
+    const earlyUS = course("Early U.S. History", "Founding, expansion and change.", photos.History, usHistory.slice(0, 2));
+    const worldCiv = course("World Civilizations", "Societies, trade, empires and change.", photos.History, worldHistory.slice(0, 2));
+    const US = course("U.S. History", "From the founding of the nation to today.", photos.History, usHistory);
+    const world = course("World History", "Major civilizations and world events.", photos.History, worldHistory);
+    const research = course("Historical Research", "Sources, context, evidence and interpretation.", photos.History, [SCHOOL_SUBJECT_LIBRARY.History.units[3]]);
+    if (grade === 6) return [worldCiv, research];
+    if (grade === 7) return [worldCiv, earlyUS, research];
+    if (grade === 8) return [earlyUS, US, research];
+    if (grade === 9) return [world, research];
+    if (grade === 10) return [world, US, research];
+    if (grade === 11) return [US, world, research];
+    return [US, world, research];
   }
   if (subject.title === "English") {
     return [
