@@ -147,7 +147,7 @@ export function getCourses(subject: SubjectCardData, grade: Grade): CoursePrevie
     if (grade === 8) return [physical, life, earth];
     if (grade === 9) return [biology, environmental];
     if (grade === 10) return [biology, chem, environmental];
-    if (grade === 11) return [physics, chem, biology];
+    if (grade === 11) return [phys, chem, biology];
     return [biology, chem, phys, environmental];
   }
   if (subject.title === "Math") {
