@@ -1,77 +1,137 @@
 /**
- * Example curriculum topics for the School Help frontend preview.
- * These are not aligned to an individual school, state, grade standard,
- * or a teacher's actual assignment. No AI or backend is connected.
+ * Grade-free, frontend-only sample subject library for School Help.
+ * Example topics do not replace a school's own curriculum, and no teaching is live.
  */
-export const SCHOOL_SUBJECTS = ["Math", "English", "History", "Science"] as const;
+export const SCHOOL_SUBJECTS = [
+  "Math",
+  "English",
+  "Science",
+  "History",
+  "Geography",
+  "Civics & Government",
+  "Economics",
+  "Computer Science",
+  "World Languages",
+  "Arts & Music",
+  "Health & Physical Education",
+  "Reading & Study Skills"
+] as const;
+
 export type SchoolSubject = (typeof SCHOOL_SUBJECTS)[number];
 export type SchoolUnit = { title: string; topics: readonly string[] };
+export type SubjectLibraryEntry = { summary: string; units: readonly SchoolUnit[] };
 
-type GradeBand = "middle" | "high";
-type SubjectCurriculum = Record<GradeBand, readonly SchoolUnit[]>;
-const unit = (title: string, ...topics: string[]): SchoolUnit => ({ title, topics });
-
-export const SCHOOL_PREVIEW_CURRICULUM: Record<SchoolSubject, SubjectCurriculum> = {
-  Math: {
-    middle: [
-      unit("Numbers & Ratios", "Fractions and Decimals", "Ratios and Proportions", "Percents and Discounts", "Integers on the Number Line"),
-      unit("Expressions & Equations", "Writing Algebraic Expressions", "One-Step Equations", "Two-Step Linear Equations", "Inequalities and Number Lines"),
-      unit("Geometry", "Area and Perimeter", "Volume of Prisms", "Angles and Triangles", "Coordinate Plane"),
-      unit("Data & Problem Solving", "Mean, Median and Mode", "Reading Graphs", "Probability of Simple Events", "Word Problems and Units"),
-    ],
-    high: [
-      unit("Algebra Foundations", "Linear Equations", "Slope and Graphing Lines", "Systems of Equations", "Functions and Domain"),
-      unit("Quadratics & Functions", "Factoring Quadratics", "Quadratic Functions", "Completing the Square", "Exponential Growth"),
-      unit("Geometry & Proof", "Triangle Congruence", "Geometry Proofs", "Similarity and Scale", "Circles and Arcs"),
-      unit("Advanced Math", "Right-Triangle Trigonometry", "Sine and Cosine", "Polynomial Operations", "Statistics and Data Models"),
+export const SCHOOL_SUBJECT_LIBRARY: Record<SchoolSubject, SubjectLibraryEntry> = {
+  "Math": {
+    summary: "Numbers, equations, geometry and data",
+    units: [
+      { title: "Numbers & Pre-Algebra", topics: ["Fractions, Decimals & Percents","Ratios & Proportions","Negative Numbers","Exponents & Expressions"] },
+      { title: "Algebra", topics: ["Linear Equations","Graphing & Slope","Systems of Equations","Quadratic Functions"] },
+      { title: "Geometry & Trigonometry", topics: ["Angles & Triangles","Area & Volume","Geometric Proofs","Right-Triangle Trigonometry"] },
+      { title: "Data & Probability", topics: ["Mean & Median","Graphing Data","Probability","Statistics & Sampling"] },
     ],
   },
-  English: {
-    middle: [
-      unit("Reading Comprehension", "Central Idea and Theme", "Summarizing a Passage", "Context Clues", "Making Text Inferences"),
-      unit("Writing Clearly", "Paragraph Structure", "Writing a Strong Thesis", "Using Text Evidence", "Revising and Editing"),
-      unit("Arguments & Evidence", "Claim, Reason and Evidence", "Argumentative Essay Structure", "Fact versus Opinion", "Counterclaims"),
-      unit("Literature & Vocabulary", "Character Development", "Figurative Language", "Point of View", "Academic Vocabulary"),
-    ],
-    high: [
-      unit("Reading & Literature", "Central Idea and Theme", "Character and Conflict", "Literary Analysis", "Comparing Two Texts"),
-      unit("Argumentative Writing", "Argumentative Essay Structure", "Writing a Thesis Statement", "Evidence and Commentary", "Counterarguments"),
-      unit("Rhetoric & Media", "Rhetorical Devices", "Ethos, Pathos and Logos", "Author's Purpose and Tone", "Evaluating Sources"),
-      unit("Research & Language", "Research Questions", "Quoting and Citation", "Literary Analysis and Vocabulary", "Revising for Clarity"),
+  "English": {
+    summary: "Reading, writing, grammar and literature",
+    units: [
+      { title: "Reading & Comprehension", topics: ["Main Idea & Theme","Context Clues","Making Inferences","Summarizing Text"] },
+      { title: "Writing & Essays", topics: ["Paragraph Structure","Thesis Statements","Argumentative Essays","Using Evidence"] },
+      { title: "Literature", topics: ["Character & Conflict","Poetry & Figurative Language","Literary Analysis","Rhetorical Devices"] },
+      { title: "Grammar & Vocabulary", topics: ["Parts of Speech","Sentence Structure","Punctuation","Academic Vocabulary"] },
     ],
   },
-  History: {
-    middle: [
-      unit("Using Historical Evidence", "Primary Source Analysis", "Secondary Sources", "Timelines and Chronology", "Cause and Effect in History"),
-      unit("Early U.S. History", "American Colonies", "American Revolution", "Constitution and Bill of Rights", "Federalism"),
-      unit("American Change", "Westward Expansion", "Civil War Causes", "Reconstruction", "Industrial Revolution"),
-      unit("World History", "Ancient Civilizations", "Trade and Cultural Exchange", "World War I", "World War II"),
-    ],
-    high: [
-      unit("Historical Thinking", "Primary Source Analysis", "Historical Context", "Bias and Reliability", "Evidence-Based Arguments"),
-      unit("Founding the United States", "American Revolution", "The Constitution", "Federalism and the Branches", "Early Republic"),
-      unit("Conflict & Reform", "Civil War and Reconstruction", "Abolition and Reform", "Industrial Revolution", "Progressive Era"),
-      unit("Modern History", "World War I", "The Great Depression", "World War II", "Cold War and Civil Rights"),
+  "Science": {
+    summary: "Biology, chemistry, physics and Earth",
+    units: [
+      { title: "Biology", topics: ["Cell Structure & Mitosis","Genetics & Punnett Squares","Human Body Systems","Ecosystems"] },
+      { title: "Chemistry", topics: ["Atoms & Elements","Periodic Table","Chemical Reactions","Balancing Equations"] },
+      { title: "Physics", topics: ["Newton's Laws","Motion & Forces","Energy & Work","Waves & Electricity"] },
+      { title: "Earth & Space", topics: ["Earth's Layers","Weather & Climate","Solar System","Earth's Changing Surface"] },
     ],
   },
-  Science: {
-    middle: [
-      unit("Cells & Living Things", "Cell Structure and Function", "Plant versus Animal Cells", "Cell Division Basics", "Organ Systems"),
-      unit("Matter & Chemistry", "States of Matter", "Atoms and Elements", "Physical and Chemical Changes", "Simple Chemical Reactions"),
-      unit("Motion & Energy", "Force and Motion", "Newton's Laws of Motion", "Energy Transfer", "Simple Machines"),
-      unit("Earth & Ecosystems", "Food Webs", "Water Cycle", "Weather and Climate", "Earth's Changing Surface"),
+  "History": {
+    summary: "U.S., world history and primary sources",
+    units: [
+      { title: "U.S. History", topics: ["American Revolution","U.S. Constitution","Civil War & Reconstruction","Civil Rights Movement"] },
+      { title: "World History", topics: ["Ancient Civilizations","Renaissance & Reformation","World War I","World War II"] },
+      { title: "Modern History", topics: ["Industrial Revolution","Great Depression","Cold War","Globalization"] },
+      { title: "Thinking Like a Historian", topics: ["Primary & Secondary Sources","Chronological Timelines","Cause & Effect","Using Historical Evidence"] },
     ],
-    high: [
-      unit("Biology", "Cell Structure and Mitosis", "DNA and Protein Synthesis", "Genetics and Punnett Squares", "Natural Selection"),
-      unit("Chemistry", "Atomic Structure", "Periodic Trends", "Chemical Reactions and Balancing Equations", "Moles and Stoichiometry"),
-      unit("Physics", "Newton's Laws of Motion", "Velocity and Acceleration", "Work and Energy", "Waves and Electricity"),
-      unit("Scientific Investigation", "Hypotheses and Variables", "Reading Data Tables", "Designing an Experiment", "Evaluating Evidence"),
+  },
+  "Geography": {
+    summary: "Maps, places, climates and people",
+    units: [
+      { title: "Maps & Navigation", topics: ["Latitude & Longitude","Reading a Map","Scale & Distance","Time Zones"] },
+      { title: "Physical Geography", topics: ["Landforms","Climate Zones","Rivers & Oceans","Natural Resources"] },
+      { title: "Human Geography", topics: ["Population Patterns","Migration","Urbanization","Culture & Place"] },
+      { title: "World Regions", topics: ["North America","Europe","Asia","Africa & South America"] },
+    ],
+  },
+  "Civics & Government": {
+    summary: "Rights, laws, elections and government",
+    units: [
+      { title: "Government Basics", topics: ["Three Branches","Checks & Balances","Federalism","Local Government"] },
+      { title: "Rights & Responsibilities", topics: ["Bill of Rights","Freedom of Speech","Civic Participation","Citizenship"] },
+      { title: "Elections & Democracy", topics: ["Voting Systems","How Laws Are Made","Public Policy","Understanding Media"] },
+      { title: "Civics in Practice", topics: ["Community Issues","Reading Government Sources","Local Services","Civil Debate"] },
+    ],
+  },
+  "Economics": {
+    summary: "Money, markets and real-life decisions",
+    units: [
+      { title: "Economic Basics", topics: ["Scarcity & Choices","Supply & Demand","Opportunity Cost","Goods & Services"] },
+      { title: "Money & Personal Finance", topics: ["Budgeting","Saving & Interest","Credit & Debt","Taxes"] },
+      { title: "Businesses & Markets", topics: ["Entrepreneurship","Competition","Prices & Inflation","Jobs & Wages"] },
+      { title: "Global Economics", topics: ["Imports & Exports","International Trade","Currencies","Economic Growth"] },
+    ],
+  },
+  "Computer Science": {
+    summary: "Coding, computing and digital skills",
+    units: [
+      { title: "Computing Basics", topics: ["Hardware & Software","Binary & Data","Operating Systems","Internet Basics"] },
+      { title: "Coding Fundamentals", topics: ["Variables & Types","Conditionals","Loops","Functions"] },
+      { title: "Web Development", topics: ["HTML Structure","CSS Layout","JavaScript Basics","Web Accessibility"] },
+      { title: "Technology & Safety", topics: ["Algorithms","Debugging","Passwords & Account Security","Digital Citizenship"] },
+    ],
+  },
+  "World Languages": {
+    summary: "Spanish, French and everyday language",
+    units: [
+      { title: "Spanish Basics", topics: ["Greetings & Introductions","Common Verbs","Everyday Vocabulary","Simple Conversations"] },
+      { title: "French Basics", topics: ["Greetings & Introductions","Common Verbs","Everyday Vocabulary","Simple Conversations"] },
+      { title: "Language Skills", topics: ["Reading Practice","Listening Comprehension","Writing Sentences","Pronunciation"] },
+      { title: "Culture & Communication", topics: ["Cultural Context","Asking Questions","Telling Time","Travel Conversations"] },
+    ],
+  },
+  "Arts & Music": {
+    summary: "Visual arts, music and creative skills",
+    units: [
+      { title: "Visual Art", topics: ["Color Theory","Drawing Basics","Perspective","Composition"] },
+      { title: "Art History", topics: ["Art Movements","Interpreting Artwork","Artists & Context","Museum Analysis"] },
+      { title: "Music Basics", topics: ["Rhythm & Meter","Melody & Harmony","Reading Music","Instrument Families"] },
+      { title: "Creative Projects", topics: ["Planning a Design","Storyboarding","Reflecting on Feedback","Presenting Your Work"] },
+    ],
+  },
+  "Health & Physical Education": {
+    summary: "Wellbeing, movement and healthy choices",
+    units: [
+      { title: "Health Foundations", topics: ["Nutrition Basics","Sleep & Recovery","Personal Hygiene","Healthy Habits"] },
+      { title: "Movement & Fitness", topics: ["Cardiovascular Exercise","Strength Training Basics","Stretching & Mobility","Exercise Safety"] },
+      { title: "Mental Wellbeing", topics: ["Stress Management","Focus & Routines","Healthy Relationships","Asking for Help"] },
+      { title: "Life & Safety", topics: ["First Aid Basics","Decision-Making Skills","Media & Health Claims","Safety Planning"] },
+    ],
+  },
+  "Reading & Study Skills": {
+    summary: "Comprehension, notes and better study habits",
+    units: [
+      { title: "Reading Strategies", topics: ["Active Reading","Summarizing Chapters","Reading Nonfiction","Finding Key Details"] },
+      { title: "Study Smarter", topics: ["Active Recall","Spaced Repetition","Practice Questions","Error Review"] },
+      { title: "Organization", topics: ["Cornell Notes","Study Plans","Managing Deadlines","Breaking Down Tasks"] },
+      { title: "Research Skills", topics: ["Finding Reliable Sources","Fact vs. Opinion","Taking Research Notes","Citations & Plagiarism"] },
     ],
   },
 };
 
-export const SCHOOL_GRADES = [6, 7, 8, 9, 10, 11, 12] as const;
-
-export function unitsForPreview(subject: SchoolSubject, grade: number): readonly SchoolUnit[] {
-  return SCHOOL_PREVIEW_CURRICULUM[subject][grade <= 8 ? "middle" : "high"];
+export function unitsForPreview(subject: SchoolSubject): readonly SchoolUnit[] {
+  return SCHOOL_SUBJECT_LIBRARY[subject].units;
 }
