@@ -4,7 +4,7 @@ import { BookWorldIcon, BrainWorldIcon, CareerWorldIcon, KnowledgeWorldIcon, Sch
 
 
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { GahnIcon } from "@/components/brand/WorldIcons";
 import { ArrowLeft, ArrowRight, LockKeyhole } from "lucide-react";
 
@@ -130,6 +130,8 @@ function LearningSectionCard({
 export default async function LearningWorldPage({ params: routeParams }: { params: Promise<{ world: string }> }) {
   const params = await routeParams;
   const world = params.world;
+  // Preserve older authenticated links while pointing School Help to its new preview.
+  if (world === "school-help") redirect("/school-help");
   const learningWorld = learningWorlds[world];
 
 
