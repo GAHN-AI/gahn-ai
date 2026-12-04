@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import type { CanvasBlock } from "@/lib/tutor/progression";
 import { ArrowRight, AudioLines, BookOpen, CheckCircle2, ChevronDown, CircleHelp, ClipboardList, Copy, FileText, Lightbulb, LockKeyhole, LogOut, Maximize, Mic, MicOff, MessageSquareText, PencilLine, PlayCircle, Send, Settings, Video, VideoOff, Volume2, VolumeX } from "lucide-react";
 
 export type WorkspaceSection = { title: string; lessons: { title: string; current?: boolean; locked?: boolean; minutes?: number }[] };
@@ -9,7 +10,7 @@ type Props = {
   world: string; subject: string; unit: string; lesson: string; backHref: string;
   sections: WorkspaceSection[]; lessonCount: number; objective?: string; htmlExample?: boolean;
   homework?: { file?: File | null; notes?: string; source: string }; onEnd?: () => void;
-  notice?: string;
+  notice?: string; examples?: CanvasBlock[];
 };
 const panel = "min-w-0 rounded-xl border border-[#E0E8F4] bg-white";
 const secondary = "inline-flex items-center justify-center gap-2 rounded-md border border-[#DCE6F3] bg-[#F5F8FC] px-3 py-2 text-xs font-medium text-[#20375D] hover:bg-[#EAF3FF] disabled:opacity-50";
@@ -19,13 +20,15 @@ const htmlPage = '<!DOCTYPE html>\n<html lang="en">\n  <head>\n    <meta charset
 const tabs = [{label:"Explain",Icon:BookOpen},{label:"Notes",Icon:FileText},{label:"Quiz",Icon:CircleHelp},{label:"Assignments",Icon:ClipboardList}] as const;
 type Tab = (typeof tabs)[number]["label"];
 
+function ExampleBlock({block}:{block:CanvasBlock}){return <article className="rounded-md border border-[#E1EAF6] bg-[#F7FAFF] p-3"><h3 className="text-xs font-bold">{block.title}</h3>{block.type==="text"?<p className="mt-2 text-xs leading-5">{block.text}</p>:block.type==="steps"?<ol className="mt-2 list-decimal space-y-1 pl-4 text-xs">{block.items.map((item,i)=><li key={i}>{item}</li>)}</ol>:block.type==="code"?<CodeSample lines={block.code.split("\n")}/>:block.type==="equation"?<CodeSample lines={block.lines}/>:<div className="mt-2 overflow-x-auto"><table className="w-full text-left text-xs"><thead><tr>{block.headers.map((header,i)=><th key={i} className="bg-[#E4EEFA] p-2">{header}</th>)}</tr></thead><tbody>{block.rows.map((row,i)=><tr key={i}>{row.map((cell,j)=><td key={j} className="border-t border-[#E1EAF6] p-2">{cell}</td>)}</tr>)}</tbody></table></div>}</article>}
+
 function CodeSample({ lines, dark = false }: { lines: string[]; dark?: boolean }) {
   return <pre className={`overflow-x-auto rounded-md p-3 font-mono text-[11px] leading-5 ${dark ? "bg-[#1B2029] text-[#E2E8F0]" : "bg-[#EDF4FC] text-[#20375D]"}`}>
-    {lines.map((line,i) => <div key={i} className="flex"><span aria-hidden="true" className="mr-3 w-4 shrink-0 select-none text-right text-[#879DBA]">{i+1}</span><code>{line.split(/(<[^>]+>)/g).map((part,j)=><span key={j} className={part.startsWith("<") ? dark ? "text-[#82CFFF]" : "text-[#C43B79]" : ""}>{part}</span>)}</code></div>)}
+    {lines.map((line,i) => <span key={i} className="flex"><span aria-hidden="true" className="mr-3 w-4 shrink-0 select-none text-right text-[#879DBA]">{i+1}</span><code>{line.split(/(<[^>]+>)/g).map((part,j)=><span key={j} className={part.startsWith("<") ? dark ? "text-[#82CFFF]" : "text-[#C43B79]" : ""}>{part}</span>)}</code></span>)}
   </pre>;
 }
 
-export default function ReferenceLessonWorkspace({world,subject,unit,lesson,backHref,sections,lessonCount,objective,htmlExample=false,homework,onEnd,notice}:Props) {
+export default function ReferenceLessonWorkspace({world,subject,unit,lesson,backHref,sections,lessonCount,objective,htmlExample=false,homework,onEnd,notice,examples}:Props) {
   const [tab,setTab]=useState<Tab>("Explain");
   const [textMode,setTextMode]=useState(true);
   const [muted,setMuted]=useState(true);
@@ -67,7 +70,7 @@ export default function ReferenceLessonWorkspace({world,subject,unit,lesson,back
     <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E0E8F4] px-1 pb-3">
       <nav aria-label="Lesson breadcrumb" className="flex min-w-0 flex-wrap items-center gap-2 text-xs text-[#61748E]">
         <Link href="/" className="mr-2 text-xl font-extrabold tracking-tight text-[#0B1739]">GAHN <span className="text-[#1677FF]">AI</span></Link>
-        <span>/</span><Link href={backHref} className="hover:text-[#1677FF]">{world}</Link><span>/</span><span>{subject}</span><span>/</span><span className="font-medium">{unit}</span>
+        <span>/</span><Link href={backHref} className="hover:text-[#1677FF]">{world}</Link><span>/</span><span>{subject}</span><span>/</span><span className="font-medium">{unit}</span><span>/</span><span>{lesson}</span>
       </nav>
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" onClick={toggleTimer} className={secondary} title="Start or pause the local 30-minute preview timer"><span className="tabular-nums font-bold">{Math.floor(remaining/60).toString().padStart(2,"0")}:{(remaining%60).toString().padStart(2,"0")}</span>{running?"Pause":"Start"}</button>
@@ -118,7 +121,7 @@ export default function ReferenceLessonWorkspace({world,subject,unit,lesson,back
             {htmlExample?<div className="mt-3 grid gap-2 sm:grid-cols-[1.15fr_0.85fr]">
               <div className="overflow-hidden rounded-md border border-[#E0EAF8] bg-[#EDF4FC]"><div className="flex items-center justify-between bg-[#E4EEFA] px-3 py-1.5 text-xs font-semibold">HTML<button type="button" onClick={()=>void copyCode()} className="flex items-center gap-1 rounded border border-[#D4E1F2] bg-white px-1.5 py-1 text-[10px]"><Copy className="h-3 w-3"/>{copied?"Copied":"Copy code"}</button></div><CodeSample lines={headings}/></div>
               <div className="overflow-hidden rounded-md border border-[#E0EAF8] bg-[#F7FAFF]"><div className="bg-[#E4EEFA] px-3 py-2 text-xs font-semibold">Preview</div><div className="space-y-1 p-3"><p className="text-lg font-extrabold">This is a main heading</p><p className="text-sm font-bold">This is a subheading</p><p className="text-xs font-semibold">This is a smaller heading</p></div></div>
-            </div>:homework?<div className="mt-3 grid gap-3 sm:grid-cols-2"><div className="min-w-0 rounded-md border border-[#DCE6F3] p-3"><h3 className="text-xs font-bold">Worksheet / class material</h3>{fileUrl&&file?.type.startsWith("image/")?<img src={fileUrl} alt="Locally selected worksheet" className="mt-2 max-h-64 w-full object-contain"/>:fileUrl&&file&&(file.type==="application/pdf"||file.name.toLowerCase().endsWith(".pdf"))?<a href={fileUrl} target="_blank" rel="noreferrer" className="mt-2 block break-all text-xs text-[#1677FF]">Open local PDF: {file.name}</a>:<p className="mt-2 max-h-52 overflow-auto whitespace-pre-wrap break-words text-xs">{homework.notes||homework.source}</p>}</div><div className="rounded-md bg-[#EDF4FC] p-3"><h3 className="text-xs font-bold">Guided solution</h3><ol className="mt-2 list-decimal space-y-2 pl-4 text-xs leading-5"><li>Read the question and identify what it asks.</li><li>List relevant information and choose an approach.</li><li>Try the first step and explain your reasoning.</li><li>Review your work before continuing.</li></ol><p className="mt-2 text-[11px] text-[#60748C]">Sample steps only; no worksheet analysis has run.</p></div></div>:<div className="mt-3 rounded-md bg-[#EDF4FC] p-4"><h3 className="text-sm font-bold">Guided example</h3><p className="mt-2 text-xs leading-5">Identify the main idea, work through an example, explain your reasoning, and check your understanding. A lesson-specific explanation will be supplied by the instructor after launch.</p></div>}
+            </div>:homework?<div className="mt-3 grid gap-3 sm:grid-cols-2"><div className="min-w-0 rounded-md border border-[#DCE6F3] p-3"><h3 className="text-xs font-bold">Worksheet / class material</h3>{fileUrl&&file?.type.startsWith("image/")?<img src={fileUrl} alt="Locally selected worksheet" className="mt-2 max-h-64 w-full object-contain"/>:fileUrl&&file&&(file.type==="application/pdf"||file.name.toLowerCase().endsWith(".pdf"))?<a href={fileUrl} target="_blank" rel="noreferrer" className="mt-2 block break-all text-xs text-[#1677FF]">Open local PDF: {file.name}</a>:<p className="mt-2 max-h-52 overflow-auto whitespace-pre-wrap break-words text-xs">{homework.notes||homework.source}</p>}</div><div className="rounded-md bg-[#EDF4FC] p-3"><h3 className="text-xs font-bold">Guided solution</h3><ol className="mt-2 list-decimal space-y-2 pl-4 text-xs leading-5"><li>Read the question and identify what it asks.</li><li>List relevant information and choose an approach.</li><li>Try the first step and explain your reasoning.</li><li>Review your work before continuing.</li></ol><p className="mt-2 text-[11px] text-[#60748C]">Sample steps only; no worksheet analysis has run.</p></div></div>:examples?.length?<div className="mt-3 space-y-2">{examples.map((block,i)=><ExampleBlock key={i} block={block}/>)}</div>:<div className="mt-3 rounded-md bg-[#EDF4FC] p-4"><h3 className="text-sm font-bold">Guided example</h3><p className="mt-2 text-xs leading-5">Identify the main idea, work through an example, explain your reasoning, and check your understanding. A lesson-specific explanation will be supplied by the instructor after launch.</p></div>}
             <div className="mt-3 flex gap-2 rounded-md border border-[#E8E5F8] bg-[#F2F1FC] p-3"><Lightbulb className="h-5 w-5 shrink-0 text-[#E7A91A]"/><div><p className="text-xs font-bold">Key Takeaway</p><p className="mt-1 text-xs leading-5 text-[#52658A]">{htmlExample?"Use headings to organize your content. <h1> is usually for the main title, and <h2> to <h6> are for sections and subsections.":"Explain the concept in your own words and test it with an example before moving on."}</p></div></div>
           </>}
           {tab==="Notes"&&<><h2 className="text-lg font-bold">Lesson notes</h2><textarea aria-label="Lesson notes" rows={6} value={notes} onChange={e=>{setNotes(e.target.value);setSaved(false);}} className="mt-3 w-full rounded-md border border-[#DCE6F3] p-3 text-sm"/><button type="button" className={primary+" mt-2"} onClick={saveNote}>{saved?"Kept in preview":"Save note"}</button><p className="mt-2 text-xs text-[#60748C]">Notes are kept on this page only; no account record is created.</p></>}
