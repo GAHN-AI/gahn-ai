@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 
-import { BookWorldIcon, BrainWorldIcon, CareerWorldIcon, KnowledgeWorldIcon, SchoolWorldIcon } from "@/components/brand/WorldIcons";
+import { CareerWorldIcon, SchoolWorldIcon } from "@/components/brand/WorldIcons";
 
 
 import Link from "next/link";
@@ -10,15 +10,14 @@ import posthog from "posthog-js";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
-import EarlyAccessVoices from "@/components/EarlyAccessVoices";
-import { ArrowRight, Check, ChevronDown, FileText, Menu, NotebookTabs, Target, Upload, X } from "lucide-react";
+import { ArrowRight, Check, Menu, X } from "lucide-react";
 
 const shell = "mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12";
 
 const navLinks = [
   { href: "#top", label: "Home" },
   { href: "#learning-worlds", label: "Learning Worlds" },
-  { href: "#faq", label: "FAQ" },
+  { href: "#how-it-works", label: "How it works" },
 ];
 
 const worlds = [
@@ -36,51 +35,7 @@ const worlds = [
       "Math, science, English, reading, study skills, and guided homework help.",
     icon: SchoolWorldIcon,
   },
-  {
-    slug: "brain-development",
-    title: "Brain Development",
-    description:
-      "Memory, focus, reasoning, discipline, habits, and learning performance.",
-    icon: BrainWorldIcon,
-  },
-  {
-    slug: "general-knowledge",
-    title: "General Knowledge",
-    description:
-      "History, technology, science, economics, geography, culture, and life skills.",
-    icon: KnowledgeWorldIcon,
-  },
-  {
-    slug: "book-intelligence",
-    title: "Book Intelligence",
-    description:
-      "Book summaries, key lessons, chapter breakdowns, vocabulary, quizzes, and analysis.",
-    icon: BookWorldIcon,
-  },
-];
-
-const faqs = [
-  {
-    q: "What ages is GAHN AI built for?",
-    a: "Early-access accounts are for people ages 13 and up, as described in our Terms. Learners below the age of majority need a parent or guardian's permission. The planned learning platform is intended for students and adult learners.",
-  },
-  {
-    q: "What are the learning worlds?",
-    a: "The homepage previews all five Learning Worlds. Create an account, then open your dashboard to explore Career Skills, School Help, Brain Development, General Knowledge, and Book Intelligence. Instructor-led sessions are still in development.",
-  },
-  {
-    q: "What is the AI instructor supposed to do?",
-    a: "The planned instructor will explain ideas, ask questions, review your reasoning, and offer more practice when needed. The current website shows a workspace preview; live teaching is not connected yet.",
-  },
-  {
-    q: "Can I upload homework?",
-    a: "Homework uploads and analysis are paused during early access. The planned School Help experience will guide learners through their own attempts and explanations. Create an account to browse the subject and grade-level plans from your dashboard.",
-  },
-  {
-    q: "Is my learning data private?",
-    a: "Your notes, lesson history, and progress are tied to your account and are not visible to other learners. See the Privacy Policy for more detail.",
-  },
-];
+ ];
 
 const footerLinks = [
   { label: "About", href: "/about" },
@@ -120,7 +75,7 @@ function AnnouncementBar() {
       href="#learning-worlds"
       className="flex min-h-[38px] items-center justify-center bg-[#05070B] px-5 text-center text-[13px] font-medium leading-5 text-white"
     >
-      Five learning worlds. One private AI learning system.
+      Two learning worlds. One private AI learning system.
       <ArrowRight className="ml-2 h-3.5 w-3.5" />
     </a>
   );
@@ -255,7 +210,7 @@ className="relative mx-auto mt-16 w-full max-w-[760px] overflow-hidden rounded-[
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-white pb-24 pt-16 sm:pt-20">
+    <section className="relative overflow-hidden bg-white pb-14 pt-12 sm:pt-16">
       <div aria-hidden="true" className="sequence-hero-grid absolute inset-x-0 top-24 h-[620px]" />
 
       <div className={cx(shell, "relative")}>
@@ -272,7 +227,7 @@ function Hero() {
           </h1>
 
           <p className="mx-auto mt-5 max-w-[560px] text-[15.75px] font-normal leading-7 tracking-[-0.4px] text-black">
-            Explore five Learning Worlds and preview an AI instructor experience being developed to teach, check understanding, and adapt when you get stuck.
+            Explore Career Skills and School Help, and preview AI instruction designed to teach, check understanding, and adapt when you get stuck.
           </p>
 
           <div className="mx-auto mt-6 max-w-[600px] rounded-2xl border border-[#BFD7FF] bg-[#F1F7FF] px-5 py-4 text-center">
@@ -301,39 +256,6 @@ function Hero() {
         </motion.div>
 
         <HeroProductPreview />
-      </div>
-    </section>
-  );
-}
-
-function TrustStrip() {
-  const items = [
-    "Career Skills",
-    "School Help",
-    "Brain Development",
-    "General Knowledge",
-    "Book Intelligence",
-  ];
-
-  return (
-    <section className="bg-white pb-24">
-      <div className={shell}>
-        <p className="text-center text-[14px] font-medium leading-6 text-black">
-          One learning system across the tools learners use most
-        </p>
-        <div className="mt-9 grid grid-cols-2 gap-y-7 border-y border-[#EEEEF0] py-7 sm:grid-cols-5">
-          {items.map((item, index) => (
-            <div
-              key={item}
-              className={cx(
-                "text-center text-[13px] font-medium text-black",
-                index > 0 && "sm:border-l sm:border-[#EEEEF0]"
-              )}
-            >
-              {item}
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );
@@ -451,7 +373,7 @@ function FeatureRow({
 
 function InstructionSection() {
   return (
-    <section id="how-gahn-teaches" className="scroll-mt-24 bg-white py-24 sm:py-32">
+    <section id="how-gahn-teaches" className="scroll-mt-24 bg-white py-14 sm:py-20">
       <div className={shell}>
         <FeatureRow
           eyebrow="Private AI instruction"
@@ -465,7 +387,7 @@ function InstructionSection() {
           visual={<TutorFlowUI />}
         />
 
-        <div className="my-24 border-t border-[#EEEEF0]" />
+        <div className="my-12 sm:my-16 border-t border-[#EEEEF0]" />
 
         <FeatureRow
           eyebrow="School Help"
@@ -493,28 +415,38 @@ function LearningToolsPanel() {
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className="mx-auto w-full max-w-[760px] overflow-hidden rounded-[24px] border border-[#DCE6F5] bg-white shadow-[0_24px_70px_rgba(15,35,75,0.10)]"
     >
-      <Image unoptimized width={1200} height={800}
-        src="/dashboardui.png"
-        alt="GAHN AI learner dashboard with learning worlds, notes, study guides, progress, feedback, and assigned homework"
-        className="block h-auto w-full"
-      />
+      <div aria-label="Dashboard design preview" className="grid min-h-[280px] grid-cols-[76px_minmax(0,1fr)] text-[#1D1E24] sm:grid-cols-[150px_minmax(0,1fr)]">
+        <aside className="border-r border-[#E7E7EA] bg-[#FAFAFB] p-2 sm:p-3">
+          <p className="text-[10px] font-bold sm:text-xs">GAHN AI</p>
+          <p className="mt-3 text-[9px] text-[#6C6D75]">Free Plan</p>
+          <div className="mt-3 space-y-2 text-[9px] sm:text-[11px]">{["Recents","My Notes","Study Guides","Progress","Feedback","Assigned Homework","Settings"].map((label,i)=><p key={label} className={cx("break-words rounded px-1 py-1",i===0&&"bg-[#ECECEF] font-semibold")}>{label}</p>)}</div>
+          <p className="mt-4 border-t border-[#E7E7EA] pt-3 text-[9px] text-[#6C6D75]">Saved notes · 0</p>
+          <p className="mt-1 text-[9px] text-[#6C6D75]">Study guides · 0</p>
+        </aside>
+        <div className="min-w-0 p-3 sm:p-5">
+          <h3 className="text-base font-semibold sm:text-xl">Recents</h3>
+          <div className="mt-3 grid gap-1.5 sm:grid-cols-3">{["Browse learning worlds","Assigned homework","Upload school homework"].map(label=><div key={label} className="rounded-md border border-[#E2E3E7] p-2 text-[9px] font-semibold sm:text-[10px]">{label}</div>)}</div>
+          <div className="mt-4 flex flex-wrap gap-2 text-[10px]"><span className="rounded bg-[#ECECEF] px-2 py-1 font-semibold">Learning worlds</span><span className="px-1 py-1">Your activity</span></div>
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:gap-3">{worlds.map(world=><div key={world.slug} className="min-w-0"><div className="relative aspect-[1.5] overflow-hidden rounded-md bg-[#0B1739]"><Image unoptimized fill sizes="(max-width: 640px) 120px, 250px" src={world.slug==="career-skills"?"https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80":"https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=80"} alt="" className="object-cover"/><div className="absolute inset-0 bg-gradient-to-t from-[#0B1739]/90 to-transparent"/><span className="absolute bottom-2 left-2 right-2 text-[10px] font-bold text-white sm:text-sm">{world.title}</span></div><p className="mt-2 text-[10px] font-semibold sm:text-xs">{world.title}</p><p className="mt-1 text-[9px] leading-4 text-[#6C6D75]">{world.description}</p></div>)}</div>
+        </div>
+      </div>
     </motion.div>
   );
 }
 
 function ToolsSection() {
   return (
-    <section id="learning-tools" className="scroll-mt-24 bg-[#F3F8FF] py-24 sm:py-32">
+    <section id="learning-tools" className="scroll-mt-24 bg-[#F3F8FF] py-14 sm:py-20">
       <div className={shell}>
         <div className="max-w-[560px]">
           <span className="inline-flex rounded-full border border-[#D9D9DE] bg-white px-3 py-1 text-[12px] font-medium text-black">
             Tools built for learning
           </span>
           <h2 className="mt-5 text-[34px] font-medium leading-[48px] tracking-[-0.9px] text-black sm:text-[36px]">
-            One workspace for the parts of learning that usually get scattered.
+            Your learning dashboard.
           </h2>
           <p className="mt-5 text-[15.75px] leading-7 text-black">
-            The instructor and canvas are connected to notes, practice, review, homework help, and progress so the lesson can continue instead of starting over every time.
+            Find both worlds, notes, study guides, homework and progress in one place.
           </p>
         </div>
 
@@ -663,17 +595,17 @@ function LearningSystemMap() {
 
 function SystemSection() {
   return (
-    <section id="learning-system" className="scroll-mt-24 bg-[#F3F8FF] py-24 sm:py-32">
+    <section id="learning-system" className="scroll-mt-24 bg-[#F3F8FF] py-14 sm:py-20">
       <div className={shell}>
         <div className="mx-auto max-w-[760px] text-center">
           <span className="inline-flex rounded-full border border-[#CFE0F8] bg-white px-3 py-1 text-[12px] font-medium text-black">
             What happens in a GAHN lesson
           </span>
           <h2 className="mx-auto mt-5 max-w-[700px] text-[34px] font-medium leading-[48px] tracking-[-0.9px] text-black sm:text-[36px]">
-            GAHN is being developed to teach, check answers, and help learners work through misunderstandings.
+            A teaching loop that checks understanding.
           </h2>
           <p className="mx-auto mt-5 max-w-[650px] text-[15.75px] leading-7 text-black">
-            The planned teaching experience uses a private learning loop: the instructor explains a concept, checks your answer, revisits confusion, and saves useful learning evidence. Interactive lessons are not available during early access.
+            The planned instructor teaches, checks your answer, and revisits confusion before you move on. Live lessons are not available yet.
           </p>
         </div>
 
@@ -683,43 +615,9 @@ function SystemSection() {
   );
 }
 
-function HomeworkUploadUI() {
-  return (
-    <div className="sequence-card rounded-lg bg-white p-5 sm:p-6">
-      <div className="rounded-lg border border-dashed border-[#C9D5E6] bg-[#FBFCFD] p-6 text-center">
-        <div className="mx-auto grid h-10 w-10 place-items-center rounded-lg bg-[#EEF4FF] text-[#1F6BFF]">
-          <Upload className="h-5 w-5" />
-        </div>
-        <p className="mt-4 text-[14px] font-medium text-black">Upload homework</p>
-        <p className="mx-auto mt-2 max-w-[280px] text-[12px] leading-5 text-black">
-          Worksheet, screenshot, reading passage, PDF, or document
-        </p>
-        <span className="mt-5 inline-flex h-9 items-center justify-center rounded-full bg-[#EAF3FF] px-5 text-[12px] font-medium text-[#456282]">
-          Workspace preview only
-        </span>
-      </div>
-
-      <div className="mt-4 grid grid-cols-3 gap-3">
-        {[
-          ["Subject", "History"],
-          ["Grade", "Grade 8"],
-          ["Topic", "Primary sources"],
-        ].map(([label, value]) => (
-          <div key={label} className="rounded-lg border border-[#EEEEF0] p-3">
-            <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-black">
-              {label}
-            </p>
-            <p className="mt-1 text-[11px] font-medium text-black">{value}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function WorldsSection() {
   return (
-    <section id="learning-worlds" className="scroll-mt-24 bg-[#F3F8FF] py-24 sm:py-32">
+    <section id="learning-worlds" className="scroll-mt-24 bg-[#F3F8FF] py-14 sm:py-20">
       <div className={shell}>
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
           <div>
@@ -731,11 +629,11 @@ function WorldsSection() {
             </h2>
           </div>
           <p className="max-w-[540px] text-[15.75px] leading-7 text-black lg:justify-self-end">
-            Create a free account and sign in to open Learning Worlds from your dashboard. These five cards are previews only; interactive AI lessons are still in development.
+            Create a free account to explore both Learning Worlds from your dashboard. Interactive AI lessons are still in development.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
           {worlds.map((world, index) => {
             const Icon = world.icon;
             return (
@@ -778,20 +676,7 @@ function WorldsSection() {
           </Link>
         </div>
 
-        <div className="mt-14 grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
-            <span className="inline-flex rounded-full border border-[#CFE0F8] bg-white px-3 py-1 text-[12px] font-medium text-black">
-              Homework help
-            </span>
-            <h3 className="mt-5 text-[30px] font-medium leading-[42px] tracking-[-0.8px] text-black">
-              Bring the assignment you already have.
-            </h3>
-            <p className="mt-4 max-w-[460px] text-[15px] leading-7 text-black">
-              Upload the material, tell GAHN the subject and grade, and use the instructor to work through the part you do not understand.
-            </p>
-          </div>
-          <HomeworkUploadUI />
-        </div>
+
       </div>
     </section>
   );
@@ -806,7 +691,7 @@ function StepsSection() {
   ];
 
   return (
-    <section id="how-it-works" className="scroll-mt-24 bg-white py-24 sm:py-32">
+    <section id="how-it-works" className="scroll-mt-24 bg-white py-14 sm:py-20">
       <div className={shell}>
         <span className="inline-flex rounded-full border border-[#CFE0F8] bg-[#F3F8FF] px-3 py-1 text-[12px] font-medium text-black">
           Get started
@@ -836,141 +721,9 @@ function StepsSection() {
   );
 }
 
-function CapabilityGrid() {
-  const items = [
-    {
-      title: "Saved notes",
-      text: "Keep useful lesson notes attached to the learner account.",
-      icon: NotebookTabs,
-    },
-    {
-      title: "Mastery checks",
-      text: "Use practice and retries before marking a concept understood.",
-      icon: Target,
-    },
-    {
-      title: "Homework upload",
-      text: "Use school files and screenshots as part of guided help.",
-      icon: Upload,
-    },
-    {
-      title: "Study guides",
-      text: "Turn lesson material into organized review resources.",
-      icon: FileText,
-    },
-  ];
-
-  return (
-    <section className="bg-[#F3F8FF] py-24 sm:py-32">
-      <div className={shell}>
-        <span className="inline-flex rounded-full border border-[#D9D9DE] bg-white px-3 py-1 text-[12px] font-medium text-black">
-          Designed for modern learning
-        </span>
-        <h2 className="mt-5 max-w-[620px] text-[34px] font-medium leading-[48px] tracking-[-0.9px] text-black sm:text-[36px]">
-          Everything you need to keep your work organized.
-        </h2>
-        <p className="mt-5 max-w-[560px] text-[15.75px] leading-7 text-black">
-          Save useful work, return to practice, and keep study materials in the same place as your learning worlds.
-        </p>
-
-        <div className="mt-12 grid gap-4 md:grid-cols-2">
-          {items.map((item) => {
-            const Icon = item.icon;
-            return (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.45 }}
-                className="rounded-lg bg-white p-5 shadow-[0_0_0_1px_rgba(31,107,255,0.14)] transition-transform duration-300 hover:-translate-y-1"
-              >
-                <div className="grid h-10 w-10 place-items-center rounded-lg bg-[#EEF4FF] text-[#1F6BFF]">
-                  <Icon className="h-4.5 w-4.5" />
-                </div>
-                <h3 className="mt-5 text-[15px] font-medium text-black">{item.title}</h3>
-                <p className="mt-2 text-[13px] leading-6 text-black">{item.text}</p>
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function FaqItem({
-  question,
-  answer,
-  open,
-  onToggle,
-}: {
-  question: string;
-  answer: string;
-  open: boolean;
-  onToggle: () => void;
-}) {
-  return (
-    <div className="border-b border-[#EEEEF0]">
-      <button
-        type="button"
-        onClick={onToggle}
-        className="flex w-full items-center justify-between gap-5 py-6 text-left"
-        aria-expanded={open}
-      >
-        <span className="text-[16px] font-medium text-black">{question}</span>
-        <ChevronDown className={cx("h-4 w-4 text-black transition-transform", open && "rotate-180")} />
-      </button>
-      {open && (
-        <p className="-mt-2 max-w-[650px] pb-6 text-[14px] leading-7 text-black">
-          {answer}
-        </p>
-      )}
-    </div>
-  );
-}
-
-function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  return (
-    <section id="faq" className="scroll-mt-24 bg-white py-24 sm:py-32">
-      <div className={cx(shell, "grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20")}>
-        <div>
-          <span className="inline-flex rounded-full border border-[#EEEEF0] bg-[#F3F8FF] px-3 py-1 text-[12px] font-medium text-black">
-            FAQ
-          </span>
-          <h2 className="mt-5 text-[34px] font-medium leading-[48px] tracking-[-0.9px] text-black sm:text-[36px]">
-            Questions, answered.
-          </h2>
-          <p className="mt-4 text-[14px] leading-6 text-black">
-            Still have questions?{" "}
-            <Link href="/contact" className="font-medium text-[#1F6BFF]">
-              Contact us
-            </Link>
-            .
-          </p>
-        </div>
-
-        <div className="border-t border-[#EEEEF0]">
-          {faqs.map((item, index) => (
-            <FaqItem
-              key={item.q}
-              question={item.q}
-              answer={item.a}
-              open={openIndex === index}
-              onToggle={() => setOpenIndex(openIndex === index ? null : index)}
-            />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function ClosingCta() {
   return (
-    <section className="bg-[#0B4FD6] py-24 text-white sm:py-28">
+    <section className="bg-[#0B4FD6] py-14 text-white sm:py-18">
       <div className={cx(shell, "text-center")}>
         <h2 className="mx-auto max-w-[650px] text-[36px] font-medium leading-[48px] tracking-[-0.9px] sm:text-[38px]">
           Join GAHN AI early access.
@@ -1024,16 +777,12 @@ export default function Home() {
     <main id="top" className="sequence-marketing min-h-screen bg-white text-black">
       <SiteHeader />
       <Hero />
-      <TrustStrip />
       <InstructionSection />
       <ToolsSection />
       <DarkPrinciplesSection />
       <SystemSection />
       <WorldsSection />
       <StepsSection />
-      <CapabilityGrid />
-      <EarlyAccessVoices />
-      <FaqSection />
       <ClosingCta />
       <Footer />
     </main>
