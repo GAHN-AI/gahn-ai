@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { BookWorldIcon, BrainWorldIcon, CareerWorldIcon, KnowledgeWorldIcon, SchoolWorldIcon } from "@/components/brand/WorldIcons";
+import { CareerWorldIcon, SchoolWorldIcon } from "@/components/brand/WorldIcons";
 
 
 import Link from "next/link";
@@ -34,27 +34,7 @@ const learningWorlds: Record<string, LearningWorld> = {
       "Explore subject and grade-level plans, worked-example topics, and future homework support. Uploads and interactive lessons are paused.",
     Icon: SchoolWorldIcon,
   },
-  "brain-development": {
-    title: "Brain Development",
-    eyebrow: "Brain learning world",
-    description:
-      "Explore practical plans for recall, concentration, reasoning, study routines, and time management.",
-    Icon: BrainWorldIcon,
-  },
-  "general-knowledge": {
-    title: "General Knowledge",
-    eyebrow: "Knowledge learning world",
-    description:
-      "Learn history, technology, science, economics, geography, culture, communication, and practical life knowledge.",
-    Icon: KnowledgeWorldIcon,
-  },
-  "book-intelligence": {
-    title: "Book Intelligence",
-    eyebrow: "Book learning world",
-    description:
-      "Explore plans for summarizing, discussing, annotating, and evaluating books using evidence from the text.",
-    Icon: BookWorldIcon,
-  },
+
 };
 
 function LearningSectionCard({
