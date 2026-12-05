@@ -44,11 +44,11 @@ try {
     assert.equal(response.status, 503);
     assert.equal((await response.json()).code, "LESSONS_NOT_LAUNCHED");
   }
-  for (const route of ["/learn/career-skills/retired-nurse", "/lesson/custom?world=career-skills&section=software-developer-engineer&lesson=not-real", "/learn/constructor/test/test", "/learn/not-a-world"]) {
+  for (const route of ["/learn/career-skills/retired-nurse", "/lesson/custom?world=career-skills&section=software-developer-engineer&lesson=not-real", "/learn/constructor/test/test", "/learn/not-a-world", "/learn/brain-development", "/learn/general-knowledge", "/learn/book-intelligence", "/learn/brain-development/memory", "/learn/book-intelligence/book-summaries/example", "/lesson/custom?world=general-knowledge"]) {
     const response = await fetch(base + route);
     assert.equal(response.status, 404, `Invalid preview route must return 404: ${route}`);
   }
-  console.log(JSON.stringify({ publicRoutesAndAssets: routes.length, signedOutRedirects: accountRoutes.length, pausedApiRoutes: pausedRoutes.length, invalidRoutes: 4, status: "passed" }, null, 2));
+  console.log(JSON.stringify({ publicRoutesAndAssets: routes.length, signedOutRedirects: accountRoutes.length, pausedApiRoutes: pausedRoutes.length, invalidRoutes: 10, status: "passed" }, null, 2));
 } finally {
   server.kill("SIGTERM");
 }
