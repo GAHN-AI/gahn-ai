@@ -9,15 +9,9 @@ export type LearningWorldInstructor = {
   enabled: boolean;
 };
 
-const availableWorlds = new Set([
-  "career-skills",
-  "school-help",
-  "brain-development",
-  "general-knowledge",
-  "book-intelligence",
-]);
+import { isLearningWorldAvailable } from "../learningWorldAvailability";
 
 export function getLearningWorldInstructor(worldSlug: string): LearningWorldInstructor | null {
-  if (!availableWorlds.has(worldSlug)) return null;
+  if (!isLearningWorldAvailable(worldSlug)) return null;
   return { worldSlug, role: "AI Instructor", provider: "none", enabled: false };
 }

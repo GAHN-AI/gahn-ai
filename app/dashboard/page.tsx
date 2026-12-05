@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 
-import { BookWorldIcon, BrainWorldIcon, CanvasIcon, CareerWorldIcon, KnowledgeWorldIcon, PathIcon, SchoolWorldIcon } from "@/components/brand/WorldIcons";
+import { BookWorldIcon, CanvasIcon, CareerWorldIcon, PathIcon, SchoolWorldIcon } from "@/components/brand/WorldIcons";
 
 
 import Link from "next/link";
@@ -13,6 +13,7 @@ import { ChevronDown, Clock3, FileText, ClipboardCheck, LogOut, MessageSquareTex
 
 import { signOutAccount } from "@/lib/auth/browser";
 import { supabase } from "@/lib/supabaseClient";
+import { isLearningWorldAvailable } from "@/lib/learningWorldAvailability";
 import { INTERACTIVE_LESSONS_AVAILABLE } from "@/lib/lessonLaunch";
 import { useBrowserSearch } from "@/lib/useBrowserPreferences";
 
@@ -50,30 +51,7 @@ const worlds: {
     eyebrow: "SCHOOL WORLD",
     imageUrl: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=84",
   },
-  {
-    slug: "brain-development",
-    Icon: BrainWorldIcon,
-    title: "Brain Development",
-    subtitle: "Memory, focus, reasoning, habits, and learning performance.",
-    eyebrow: "BRAIN WORLD",
-    imageUrl: "https://images.unsplash.com/photo-1777301498237-576a26e10986?auto=format&fit=crop&w=1200&q=82",
-  },
-  {
-    slug: "general-knowledge",
-    Icon: KnowledgeWorldIcon,
-    title: "General Knowledge",
-    subtitle: "History, technology, culture, life skills, and useful knowledge.",
-    eyebrow: "KNOWLEDGE WORLD",
-    imageUrl: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=1200&q=82",
-  },
-  {
-    slug: "book-intelligence",
-    Icon: BookWorldIcon,
-    title: "Book Intelligence",
-    subtitle: "Learn from books through guided explanations and practice.",
-    eyebrow: "BOOK WORLD",
-    imageUrl: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1200&q=82",
-  },
+
 ];
 
 type ProgressRow = {
@@ -130,7 +108,7 @@ function WorldPreview({
   title: string;
 }) {
   return (
-    <div className="relative h-[200px] overflow-hidden rounded-[14px] border border-[#E7E7EA] bg-[linear-gradient(135deg,#0B1739,#1677FF)]">
+    <div className="relative h-[160px] overflow-hidden sm:h-[200px] rounded-[14px] border border-[#E7E7EA] bg-[linear-gradient(135deg,#0B1739,#1677FF)]">
       <Image unoptimized width={1200} height={800}
         src={imageUrl}
         alt=""
@@ -257,6 +235,7 @@ export default function DashboardPage() {
   }, [router]);
 
   const meaningfulProgressRows = progressRows.filter((row) => {
+    if (!isLearningWorldAvailable(row.world_slug)) return false;
     const evidence = row.evidence || {};
     const hasConnectedLearning =
       evidence.meaningfulStart === true ||
@@ -304,10 +283,10 @@ export default function DashboardPage() {
 
   return (
     <main id="main-content" className="min-h-screen bg-white font-sans text-[#1D1E24]">
-      <div className="min-h-screen lg:grid lg:grid-cols-[300px_minmax(0,1fr)]">
-        <aside className="hidden min-h-screen border-r border-[#E7E7EA] bg-white lg:flex lg:flex-col lg:sticky lg:top-0 lg:h-screen">
-          <div className="flex items-center justify-between px-5 pt-5">
-            <Link href="/profile" className="flex min-w-0 items-center gap-3">
+      <div className="grid min-h-screen grid-cols-[64px_minmax(0,1fr)] sm:grid-cols-[200px_minmax(0,1fr)] lg:grid-cols-[300px_minmax(0,1fr)]">
+        <aside className="sticky top-0 flex h-dvh min-w-0 flex-col overflow-y-auto border-r border-[#E7E7EA] bg-white">
+          <div className="flex items-center justify-center px-2 pt-5 sm:justify-between sm:px-5">
+            <Link href="/profile" aria-label="Your profile" className="flex min-w-0 items-center gap-3">
               {avatarUrl ? (
                 <Image unoptimized width={1200} height={800}
                   src={avatarUrl}
@@ -319,7 +298,7 @@ export default function DashboardPage() {
                   {initials}
                 </div>
               )}
-              <div className="min-w-0">
+              <div className="hidden min-w-0 sm:block">
                 <div className="flex items-center gap-1.5">
                   <p className="truncate text-sm font-semibold text-[#1D1E24]">
                     {fullName}
@@ -334,13 +313,13 @@ export default function DashboardPage() {
 
           <Link
             href="/pricing?from=dashboard"
-            className="mx-4 mt-5 flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[#6F45E8] transition hover:bg-[#F6F2FF]"
+            aria-label="View or upgrade your learning plan" title="Learning plan" className="mx-1 mt-5 flex items-center justify-center gap-2 rounded-lg px-2 py-3 text-sm font-medium text-[#6F45E8] transition hover:bg-[#F6F2FF] sm:mx-4 sm:justify-start sm:px-3 sm:py-2"
           >
             <PathIcon className="h-4 w-4" />
-            {planId === "explore" ? "Upgrade your learning plan" : "View your learning plan"}
+            <span className="hidden sm:inline">{planId === "explore" ? "Upgrade your learning plan" : "View your learning plan"}</span>
           </Link>
 
-          <div className="relative mx-4 mt-3">
+          <div className="relative mx-4 mt-3 hidden sm:block">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9698A1]" />
             <input
               value={searchQuery}
@@ -350,24 +329,25 @@ export default function DashboardPage() {
             />
           </div>
 
-          <nav className="mt-4 space-y-1 px-3">
+          <nav aria-label="Dashboard navigation" className="mt-4 space-y-1 px-1 sm:px-3">
             {sidebarItems.map(({ label, Icon, href }, index) => (
               <Link
                 key={label}
                 href={href}
-                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                aria-label={label} title={label}
+                className={`flex min-h-11 items-center justify-center gap-3 rounded-lg px-2 py-2.5 text-sm font-medium transition sm:justify-start sm:px-3 ${
                   index === 0
                     ? "bg-[#F1F1F3] text-[#1D1E24]"
                     : "text-[#4F515A] hover:bg-[#F6F6F8] hover:text-[#1D1E24]"
                 }`}
               >
-                <Icon className="h-[18px] w-[18px]" />
-                {label}
+                <Icon className="h-[18px] w-[18px] shrink-0" />
+                <span className="hidden sm:inline">{label}</span>
               </Link>
             ))}
           </nav>
 
-          <div className="mt-5 border-t border-[#EEEEF1] px-5 pt-5">
+          <div className="mt-5 hidden border-t border-[#EEEEF1] px-5 pt-5 sm:block">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#92949D]">
               Learning
             </p>
@@ -383,8 +363,8 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="mt-auto p-4">
-            <div className="rounded-xl border border-[#E7E7EA] bg-[#FAFAFB] p-4">
+          <div className="mt-auto p-1 sm:p-4">
+            <div className="hidden rounded-xl border border-[#E7E7EA] bg-[#FAFAFB] p-4 sm:block">
               <div className="flex items-center gap-2 text-[#0B5CFF]">
                 <CanvasIcon className="h-4 w-4" />
                 <p className="text-xs font-semibold uppercase tracking-[0.12em]">
@@ -402,55 +382,26 @@ export default function DashboardPage() {
             <button
               type="button"
               onClick={handleLogout}
-              className="mt-3 flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-[#5C5E66] transition hover:bg-[#F6F6F8] hover:text-[#1D1E24]"
+              aria-label="Log out" title="Log out" className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-2 py-2.5 text-sm font-medium text-[#5C5E66] transition hover:bg-[#F6F6F8] hover:text-[#1D1E24] sm:justify-start sm:px-3"
             >
               <LogOut className="h-4 w-4" />
-              Log out
+              <span className="hidden sm:inline">Log out</span>
             </button>
           </div>
         </aside>
 
         <section className="min-w-0 bg-white">
-          <header className="flex items-center justify-between border-b border-[#EEEEF1] px-5 py-4 lg:hidden">
-            <Link href="/" className="flex items-center gap-2">
-              <Image unoptimized width={64} height={64}
-                src="/logo/favicon.png"
-                alt="GAHN AI"
-                className="h-8 w-8 rounded-full object-cover"
-              />
-              <span className="font-semibold">GAHN AI</span>
-            </Link>
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={handleLogout}
-                aria-label="Log out"
-                title="Log out"
-                className="grid h-9 w-9 place-items-center rounded-lg text-[#4F515A] hover:bg-[#F6F6F8]"
-              >
-                <LogOut className="h-4 w-4" />
-              </button>
-              <Link href="/settings" aria-label="Settings" title="Settings"
-                className="grid h-9 w-9 place-items-center rounded-lg text-[#4F515A] hover:bg-[#F6F6F8]">
-                <Settings2 className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/profile"
-                className="grid h-9 w-9 place-items-center rounded-lg bg-[#EEF4FF] text-xs font-bold text-[#0B5CFF]"
-              >
-                {initials}
-              </Link>
-            </div>
-          </header>
 
-          <div className="mx-auto w-full max-w-[1320px] px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
+
+          <div className="mx-auto w-full max-w-[1320px] px-3 py-5 sm:px-5 sm:py-8 lg:px-10 lg:py-10">
+            <div className="relative mb-4 sm:hidden"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9698A1]"/><input aria-label="Search learning worlds" value={searchQuery} onChange={event=>setSearchQuery(event.target.value)} placeholder="Search learning worlds" className="h-10 w-full rounded-lg border border-[#DEDFE4] pl-9 pr-2 text-sm"/></div>
             {dashboardError && <p role="alert" className="mb-5 rounded-xl border border-[#E4CEAC] bg-[#FBF5EA] px-4 py-3 text-sm text-[#795E35]">{dashboardError}</p>}
             {showWelcome && (
-              <div role="status" className="mb-6 flex items-start justify-between gap-4 rounded-xl border border-[#BBD3FF] bg-[#F1F7FF] px-5 py-4">
+              <div role="status" className="mb-6 flex flex-wrap items-start justify-between gap-2 sm:gap-4 rounded-xl border border-[#BBD3FF] bg-[#F1F7FF] px-5 py-4">
                 <div>
                   <p className="text-base font-semibold text-[#0B1739]">Your free early-access account is ready</p>
                   <p className="mt-1 text-sm leading-6 text-[#3B4F75]">
-                    Your account is ready to browse all five Learning Worlds. Instructor-led lessons are still in development.
+                    Your account is ready to explore Career Skills and School Help. Instructor-led lessons are still in development.
                   </p>
                 </div>
                 <button
@@ -531,7 +482,7 @@ export default function DashboardPage() {
             </div>
 
             <section id="learning-worlds" className="mt-7">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setView("worlds")}
@@ -558,7 +509,7 @@ export default function DashboardPage() {
 
               {view === "worlds" ? (
                 <>
-                  <div className="mt-6 grid gap-x-5 gap-y-8 md:grid-cols-2 xl:grid-cols-3">
+                  <div className="mt-6 grid grid-cols-1 gap-x-5 gap-y-6 min-[560px]:grid-cols-2">
                     {filteredWorlds.map(({ slug, Icon, title, subtitle, eyebrow, imageUrl }) => (
                       <Link
                         key={slug}

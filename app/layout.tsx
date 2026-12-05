@@ -28,7 +28,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "GAHN AI",
   description:
-    "Explore GAHN AI's five Learning Worlds and planned curricula for digital careers, school subjects, study skills, and books. Join early access while the learning platform is in development.",
+    "Explore GAHN AI's two Learning Worlds: Career Skills and School Help, with structured digital career and school subject curricula. Join early access while the learning platform is in development.",
 };
 
 export default function RootLayout({

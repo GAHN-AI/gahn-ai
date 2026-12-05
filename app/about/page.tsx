@@ -88,9 +88,8 @@ export default function AboutPage() {
 
           <p className="mt-4 text-base leading-7 text-black">
             Students, independent learners, and people exploring digital career
-            skills can browse five Learning Worlds: Career Skills, School Help,
-            Brain Development, General Knowledge, and Book Intelligence. All
-            five are open for exploration. Interactive instruction is not available yet.
+            skills can browse two Learning Worlds: Career Skills and School Help.
+            Both are open for exploration. Interactive instruction is not available yet.
           </p>
         </div>
 

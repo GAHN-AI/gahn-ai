@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { isLearningWorldAvailable } from "@/lib/learningWorldAvailability";
 import { getCareerSection } from "@/lib/careerCatalog";
 import { getLearningOption } from "@/lib/learningCatalog";
 import { getCourse, courseWorkspaceHref } from "@/lib/courses";
@@ -9,9 +10,6 @@ import { courseOverviewHighlights } from "@/lib/courseOverviewHighlights";
 
 const worldNames: Record<string, string> = {
   "school-help": "School Help",
-  "brain-development": "Brain Development",
-  "general-knowledge": "General Knowledge",
-  "book-intelligence": "Book Intelligence",
 };
 export default async function TopicOverviewPage({
   params,
@@ -19,6 +17,7 @@ export default async function TopicOverviewPage({
   params: Promise<{ world: string; section: string; topic: string }>;
 }) {
   const { world, section, topic } = await params;
+  if (!isLearningWorldAvailable(world)) notFound();
   if (world === "career-skills") {
     const career = getCareerSection(section);
     if (!career) notFound();

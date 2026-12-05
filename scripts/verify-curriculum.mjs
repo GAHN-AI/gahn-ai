@@ -28,6 +28,8 @@ const {
 const { learningSectionsByWorld, slugifyLearningTitle } = load(
   "../lib/learningCatalog.ts",
 );
+const { AVAILABLE_LEARNING_WORLDS, isLearningWorldAvailable } = load("../lib/learningWorldAvailability.ts");
+assert.deepEqual([...AVAILABLE_LEARNING_WORLDS], ["career-skills", "school-help"]);
 const { INTERACTIVE_LESSONS_AVAILABLE } = load("../lib/lessonLaunch.ts");
 const { SUBSCRIPTION_ENTITLEMENTS } = load(
   "../lib/subscriptionEntitlements.ts",
@@ -177,21 +179,18 @@ if (process.argv.includes("--manifest")) {
     "/signup",
     "/update-password",
   ];
-  for (const world of [
-    "career-skills",
-    ...Object.keys(learningSectionsByWorld),
-  ])
+  for (const world of AVAILABLE_LEARNING_WORLDS)
     routes.push(`/learn/${world}`);
   for (const industry of careerIndustries)
     routes.push(`/learn/career-skills/industry/${industry.slug}`);
-  for (const course of allCourses) {
+  for (const course of allCourses.filter(course => isLearningWorldAvailable(course.world))) {
     routes.push(
       courseOverviewHref(course),
       courseWorkspaceHref(course),
       courseWorkspaceHref(course, course.sections.at(-1).lessons.at(-1).id),
     );
   }
-  for (const [world, sections] of Object.entries(learningSectionsByWorld))
+  for (const [world, sections] of Object.entries(learningSectionsByWorld).filter(([world]) => isLearningWorldAvailable(world)))
     for (const section of sections)
       routes.push(`/learn/${world}/${section.slug}`);
   fs.writeFileSync(

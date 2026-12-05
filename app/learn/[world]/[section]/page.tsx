@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { BookWorldIcon, BrainWorldIcon, KnowledgeWorldIcon, SchoolWorldIcon } from "@/components/brand/WorldIcons";
+import { SchoolWorldIcon } from "@/components/brand/WorldIcons";
 
 
 import Link from "next/link";
@@ -14,9 +14,6 @@ import { isLearningWorldAvailable } from "@/lib/learningWorldAvailability";
 
 const worldMeta = {
   "school-help": { title: "School Help", Icon: SchoolWorldIcon },
-  "brain-development": { title: "Brain Development", Icon: BrainWorldIcon },
-  "general-knowledge": { title: "General Knowledge", Icon: KnowledgeWorldIcon },
-  "book-intelligence": { title: "Book Intelligence", Icon: BookWorldIcon },
 } as const;
 
 export default async function LearningSectionPage({ params: routeParams }: { params: Promise<{ world: string; section: string }> }) {
