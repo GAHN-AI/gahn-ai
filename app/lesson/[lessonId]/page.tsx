@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import TutorWorkspace from "@/components/courses/TutorWorkspace";
+import { isLearningWorldAvailable } from "@/lib/learningWorldAvailability";
 import { getCourse, courseOverviewHref } from "@/lib/courses";
 import { legacyCareerCurricula } from "@/lib/careerCurricula";
 import {
@@ -21,6 +22,7 @@ export default async function LessonPage({
   const value = (key: string) =>
     typeof query[key] === "string" ? (query[key] as string) : undefined;
   const world = value("world") || "career-skills";
+  if (!isLearningWorldAvailable(world)) notFound();
   const section = value("section") || "";
   // Old topic links used a display title. Resolve only a known catalog option.
   const options = getLearningSections(world).find(
