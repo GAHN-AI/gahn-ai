@@ -19,13 +19,6 @@ export default async function TopicOverviewPage({
   params: Promise<{ world: string; section: string; topic: string }>;
 }) {
   const { world, section, topic } = await params;
-
-  if (world === "school-help") {
-    if (section === "homework-upload") redirect("/school-help/homework");
-    const subject = section === "english-and-writing" ? "english" : section;
-    const grade = /^grade-(6|7|8|9|10|11|12)$/.test(topic) ? `/${topic}` : "";
-    redirect(`/school-help/${subject}${grade}`);
-  }
   if (world === "career-skills") {
     const career = getCareerSection(section);
     if (!career) notFound();

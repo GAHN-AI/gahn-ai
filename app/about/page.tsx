@@ -87,9 +87,10 @@ export default function AboutPage() {
           <h2 className="text-2xl font-bold">Who it&apos;s for</h2>
 
           <p className="mt-4 text-base leading-7 text-black">
-            Students can preview School Help with class topics, paper worksheet
-            scanning concepts, and Chromebook material inputs. Career Skills is
-            coming soon. Interactive AI instruction is not available yet.
+            Students, independent learners, and people exploring digital career
+            skills can browse five Learning Worlds: Career Skills, School Help,
+            Brain Development, General Knowledge, and Book Intelligence. All
+            five are open for exploration. Interactive instruction is not available yet.
           </p>
         </div>
 
@@ -97,8 +98,8 @@ export default function AboutPage() {
           <h2 className="text-2xl font-bold">Where we are</h2>
 
           <p className="mt-4 text-base leading-7 text-black">
-            You can create an early-access account, preview example School Help curricula,
-            explore the planned Magic Canvas layout, and share feedback.
+            You can create an early-access account, explore planned curricula,
+            preview the instructor and Magic Canvas layout, and share feedback.
             The live instructor and paid subscriptions are not active. Your
             feedback will help us decide what to improve before a learner pilot.
           </p>

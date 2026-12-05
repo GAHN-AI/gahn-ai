@@ -1,4 +1,10 @@
-export const AVAILABLE_LEARNING_WORLDS = ["school-help"] as const;
+export const AVAILABLE_LEARNING_WORLDS = [
+  "career-skills",
+  "school-help",
+  "brain-development",
+  "general-knowledge",
+  "book-intelligence",
+] as const;
 
 export type AvailableLearningWorld =
   (typeof AVAILABLE_LEARNING_WORLDS)[number];
@@ -13,9 +19,9 @@ export const LEARNING_WORLD_AVAILABILITY: Record<
   string,
   { available: boolean; label: string }
 > = {
-  "career-skills": { available: false, label: "Coming Soon" },
-  "school-help": { available: true, label: "Live Preview" },
-  "brain-development": { available: false, label: "Not in this launch" },
-  "general-knowledge": { available: false, label: "Not in this launch" },
-  "book-intelligence": { available: false, label: "Not in this launch" },
+  "career-skills": { available: true, label: "Available" },
+  "school-help": { available: true, label: "Available" },
+  "brain-development": { available: true, label: "Available" },
+  "general-knowledge": { available: true, label: "Available" },
+  "book-intelligence": { available: true, label: "Available" },
 };

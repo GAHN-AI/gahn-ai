@@ -97,7 +97,7 @@ export default function PrivacyPage() {
 
               <li>
                 <strong>Profile information:</strong> your profile image,
-                learning interests, selected subjects, goals, and other
+                learning interests, selected learning worlds, goals, and other
                 information you choose to add.
               </li>
 

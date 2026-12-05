@@ -60,41 +60,15 @@ export async function GET(request: NextRequest) {
     if (recovery) return redirect("/update-password");
     // This endpoint only gets here after exchanging a valid one-time Auth
     // callback code/token. For email signups it is the confirmation proof.
-    // Google OAuth verifies a Google identity; it is NOT GAHN signup.
-    // Returning users (including previously completed Google registrations)
-    // retain access. New accounts require verified email signup first.
-    // Only a verified email-signup callback may create a new registration.
-    // A Google LOGIN must never complete a pending email account simply
-    // because an Auth identity with the same email exists.
     const registered = await completeRegistration(
-      user,
-      isEmailSignup(user) && intent !== "login",
+      user, intent === "signup" || isEmailSignup(user),
     );
-    if (!registered) {
-      const { error: signOutError } = await route.supabase.auth.signOut({
-        scope: "local",
-      });
-      if (signOutError) return redirect("/auth/error?reason=account_setup");
-      return redirect("/login?error=signup_required");
-    }
-
+    if (!registered) return redirect("/signup?complete=1");
     after(() =>
       sendWelcome(user).catch(() =>
         console.error("Welcome delivery unavailable"),
       ),
     );
-
-    // The initial email-confirmation link proves ownership. Finish the
-    // registration, clear that temporary session, then require a fresh login.
-    // Existing email-origin users signing in through Google keep their session.
-    if (isEmailSignup(user) && intent !== "login") {
-      const { error: signOutError } = await route.supabase.auth.signOut({
-        scope: "local",
-      });
-      if (signOutError) return redirect("/auth/error?reason=account_setup");
-      return redirect("/login?verified=1");
-    }
-
     return redirect("/dashboard");
   } catch {
     // Never print codes, cookies, email addresses, or provider error payloads.

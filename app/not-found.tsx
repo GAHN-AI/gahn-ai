@@ -15,7 +15,7 @@ export default function NotFound() {
         </h1>
         <p className="mt-5 text-sm leading-7 text-[#53657D]">
           This page may have moved, or the pathway may no longer be offered.
-          Browse School Help subjects to continue exploring.
+          Browse the current Learning Worlds to continue exploring.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
           <Link
