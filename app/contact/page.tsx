@@ -133,7 +133,7 @@ export default function ContactPage() {
                 {
                   Icon: MessageSquare,
                   title: "General support",
-                  text: "Questions about accounts, access, school subjects, or using the platform.",
+                  text: "Questions about accounts, access, learning worlds, or using the platform.",
                 },
                 {
                   Icon: Building2,

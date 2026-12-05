@@ -148,7 +148,7 @@ export default function StudyGuidesPage() {
                     No study guides yet
                   </h2>
                   <p className="mt-2 text-sm leading-6 text-black">
-                    Saved summaries and study guides from your lessons will appear here automatically. Explore School Help from your dashboard.
+                    Saved summaries and study guides from your lessons will appear here automatically. Choose a learning world from your dashboard.
                   </p>
 
                 </div>

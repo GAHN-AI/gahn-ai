@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 
-import { CareerWorldIcon, SchoolWorldIcon } from "@/components/brand/WorldIcons";
+import { BookWorldIcon, BrainWorldIcon, CareerWorldIcon, KnowledgeWorldIcon, SchoolWorldIcon } from "@/components/brand/WorldIcons";
 
 
 import Link from "next/link";
@@ -17,26 +17,45 @@ const shell = "mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12";
 
 const navLinks = [
   { href: "#top", label: "Home" },
-  { href: "#explore", label: "Explore" },
+  { href: "#learning-worlds", label: "Learning Worlds" },
   { href: "#faq", label: "FAQ" },
 ];
 
 const worlds = [
   {
+    slug: "career-skills",
+    title: "Career Skills",
+    description:
+      "Digital career paths from online support and design to high-skill software, AI, finance, and business roles.",
+    icon: CareerWorldIcon,
+  },
+  {
     slug: "school-help",
     title: "School Help",
-    status: "Live Preview",
     description:
-      "Sync today's classwork, paper worksheets, or study guides and master what your teacher covered before tomorrow.",
+      "Math, science, English, reading, study skills, and guided homework help.",
     icon: SchoolWorldIcon,
   },
   {
-    slug: "career-skills",
-    title: "Career Skills",
-    status: "Coming Soon",
+    slug: "brain-development",
+    title: "Brain Development",
     description:
-      "Guided, hands-on paths for software, AI, finance, and digital careers—unlocking next.",
-    icon: CareerWorldIcon,
+      "Memory, focus, reasoning, discipline, habits, and learning performance.",
+    icon: BrainWorldIcon,
+  },
+  {
+    slug: "general-knowledge",
+    title: "General Knowledge",
+    description:
+      "History, technology, science, economics, geography, culture, and life skills.",
+    icon: KnowledgeWorldIcon,
+  },
+  {
+    slug: "book-intelligence",
+    title: "Book Intelligence",
+    description:
+      "Book summaries, key lessons, chapter breakdowns, vocabulary, quizzes, and analysis.",
+    icon: BookWorldIcon,
   },
 ];
 
@@ -46,8 +65,8 @@ const faqs = [
     a: "Early-access accounts are for people ages 13 and up, as described in our Terms. Learners below the age of majority need a parent or guardian's permission. The planned learning platform is intended for students and adult learners.",
   },
   {
-    q: "What can I learn on GAHN AI?",
-    a: "Browse School Help subjects and example lessons in the free preview. Career Skills is coming soon. Live AI instruction is still in development.",
+    q: "What are the learning worlds?",
+    a: "The homepage previews all five Learning Worlds. Create an account, then open your dashboard to explore Career Skills, School Help, Brain Development, General Knowledge, and Book Intelligence. Instructor-led sessions are still in development.",
   },
   {
     q: "What is the AI instructor supposed to do?",
@@ -55,7 +74,7 @@ const faqs = [
   },
   {
     q: "Can I upload homework?",
-    a: "You can select or paste school material in a local-only School Help preview, but uploads, analysis, and AI teaching are not live. Browse example subjects and lesson outlines now.",
+    a: "Homework uploads and analysis are paused during early access. The planned School Help experience will guide learners through their own attempts and explanations. Create an account to browse the subject and grade-level plans from your dashboard.",
   },
   {
     q: "Is my learning data private?",
@@ -98,10 +117,10 @@ function Logo() {
 function AnnouncementBar() {
   return (
     <a
-      href="#explore"
+      href="#learning-worlds"
       className="flex min-h-[38px] items-center justify-center bg-[#05070B] px-5 text-center text-[13px] font-medium leading-5 text-white"
     >
-      School subjects to explore now. Career Skills coming next.
+      Five learning worlds. One private AI learning system.
       <ArrowRight className="ml-2 h-3.5 w-3.5" />
     </a>
   );
@@ -224,7 +243,7 @@ function HeroProductPreview() {
         delay: 0.2,
         ease: [0.22, 1, 0.36, 1],
       }}
-className="relative mx-auto mt-9 w-full max-w-[760px] overflow-hidden rounded-[24px] border border-[#DCE6F5] bg-white shadow-[0_28px_80px_rgba(15,35,75,0.12)]"    >
+className="relative mx-auto mt-16 w-full max-w-[760px] overflow-hidden rounded-[24px] border border-[#DCE6F5] bg-white shadow-[0_28px_80px_rgba(15,35,75,0.12)]"    >
       <Image unoptimized width={1200} height={800}
         src="/learning-workspace-demo.png"
         alt="GAHN AI private instructor and Magic Canvas learning workspace"
@@ -236,7 +255,7 @@ className="relative mx-auto mt-9 w-full max-w-[760px] overflow-hidden rounded-[2
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-white pb-12 pt-10 sm:pt-14">
+    <section className="relative overflow-hidden bg-white pb-24 pt-16 sm:pt-20">
       <div aria-hidden="true" className="sequence-hero-grid absolute inset-x-0 top-24 h-[620px]" />
 
       <div className={cx(shell, "relative")}>
@@ -253,25 +272,32 @@ function Hero() {
           </h1>
 
           <p className="mx-auto mt-5 max-w-[560px] text-[15.75px] font-normal leading-7 tracking-[-0.4px] text-black">
-            Explore school subjects and preview a private AI instructor designed to teach, check understanding, and help you practice. Career Skills comes next.
+            Explore five Learning Worlds and preview an AI instructor experience being developed to teach, check understanding, and adapt when you get stuck.
           </p>
 
           <div className="mx-auto mt-6 max-w-[600px] rounded-2xl border border-[#BFD7FF] bg-[#F1F7FF] px-5 py-4 text-center">
-            <p className="text-base font-semibold text-[#0B1739]">GAHN AI is in early-access preview.</p>
-            <p className="mt-1 text-sm leading-6 text-[#344563]">Explore topics now. Live AI lessons and classwork syncing are still being built.</p>
+            <p className="text-base font-semibold text-[#0B1739]">GAHN AI is currently in development.</p>
+            <p className="mt-1 text-sm leading-6 text-[#344563]">Join early access by creating a free account. We will use your account email to let you know when the full AI learning experience launches.</p>
           </div>
-          <div className="mx-auto mt-6 flex flex-wrap justify-center gap-3">
-            <Link href="/school-help"
-              onClick={() => posthog.capture("school_preview_opened", { location: "homepage_hero" })}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#1F6BFF] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1858E0]">
-              Browse school subjects <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link href="/signup"
-              onClick={() => posthog.capture("signup_clicked", { location: "homepage_hero" })}
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#CCD9EC] bg-white px-6 py-3 text-sm font-semibold text-[#0B1739] hover:bg-[#F3F7FF]">
+          <div className="mx-auto mt-7 flex min-h-[56px] w-full max-w-[376px] items-center rounded-full border border-[#E5E7EB] bg-white p-[10px] pl-5 shadow-sm">
+            <span className="min-w-0 flex-1 truncate text-left text-[13px] text-black">
+              Join early access
+            </span>
+            <Link
+              href="/signup" onClick={() => posthog.capture("signup_clicked", { location: "homepage" })}
+              className="inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-[#1F6BFF] px-5 text-[14px] font-medium leading-5 text-white transition-colors hover:bg-[#1858E0]"
+            >
               Join early access
             </Link>
           </div>
+
+          <a
+            href="#learning-worlds"
+            className="mt-4 inline-flex items-center gap-2 text-[13px] font-medium text-[#1F6BFF]"
+          >
+            Explore Learning Worlds
+            <ArrowRight className="h-3.5 w-3.5" />
+          </a>
         </motion.div>
 
         <HeroProductPreview />
@@ -282,8 +308,11 @@ function Hero() {
 
 function TrustStrip() {
   const items = [
-    "School Help · Live Preview",
-    "Career Skills · Coming Soon",
+    "Career Skills",
+    "School Help",
+    "Brain Development",
+    "General Knowledge",
+    "Book Intelligence",
   ];
 
   return (
@@ -466,7 +495,7 @@ function LearningToolsPanel() {
     >
       <Image unoptimized width={1200} height={800}
         src="/dashboardui.png"
-        alt="GAHN AI dashboard with notes, study guides, progress, feedback, and assigned homework"
+        alt="GAHN AI learner dashboard with learning worlds, notes, study guides, progress, feedback, and assigned homework"
         className="block h-auto w-full"
       />
     </motion.div>
@@ -688,117 +717,52 @@ function HomeworkUploadUI() {
   );
 }
 
-function DifferenceSection() {
-  const strengths = [
-    {
-      title: "Teaching, not just answers",
-      text: "Planned AI instruction explains, asks questions, checks mistakes, re-teaches, and lets you practice before moving on.",
-    },
-    {
-      title: "Learn a subject or bring classwork",
-      text: "Choose lessons directly, or use the planned paper-photo, Chromebook file, screenshot and notes workflow.",
-    },
-    {
-      title: "One connected Magic Canvas",
-      text: "Planned space for examples, notes, homework help, practice, study guides, and saved mastery progress.",
-    },
-    {
-      title: "Adapts to how you learn",
-      text: "Future sessions will use answers and mistakes to choose targeted practice, review, and more useful explanations.",
-    },
-  ];
-  return (
-    <section id="difference" className="bg-white py-12 sm:py-16">
-      <div className={shell}>
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#1677FF]">What makes GAHN different</p>
-        <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-[-0.04em] text-[#0B1739] sm:text-4xl">
-          Built for understanding, not another answer box.
-        </h2>
-        <p className="mt-3 max-w-3xl text-sm leading-6 text-[#4D6078]">
-          The teaching loop we are building: <strong>Teach → Ask → Evaluate → Re-teach → Practice</strong>.
-        </p>
-        <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {strengths.map((item) => (
-            <div key={item.title} className="rounded-xl border border-[#E0E9F5] bg-[#FAFCFF] p-5">
-              <h3 className="text-base font-semibold text-[#0B1739]">{item.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-[#4D6078]">{item.text}</p>
-            </div>
-          ))}
-        </div>
-        <details className="mt-5 rounded-xl border border-[#E0E9F5] bg-white px-5 py-4">
-          <summary className="cursor-pointer text-sm font-semibold text-[#0B1739]">Planned study methods and learning tools</summary>
-          <p className="mt-3 text-sm leading-6 text-[#4D6078]">
-            Active recall, spaced repetition, Pomodoro focus blocks, deliberate practice, Feynman
-            explanations, Socratic questions, interleaving, worked examples, Cornell notes,
-            error notebooks, Kaizen and Hansei reflection, and dual coding. The instructor will
-            choose methods based on learner progress, without interrupting each lesson to name them.
-          </p>
-          <p className="mt-2 text-sm leading-6 text-[#4D6078]">
-            Paper and computer activities, private lesson records, mistakes to review, and adaptive
-            feedback are planned. Live instruction and automatic study-method selection are not active.
-          </p>
-        </details>
-      </div>
-    </section>
-  );
-}
-
 function WorldsSection() {
   return (
-    <section id="explore" className="scroll-mt-24 bg-[#F3F8FF] py-12 sm:py-16">
+    <section id="learning-worlds" className="scroll-mt-24 bg-[#F3F8FF] py-24 sm:py-32">
       <div className={shell}>
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
           <div>
             <span className="inline-flex rounded-full border border-[#CFE0F8] bg-white px-3 py-1 text-[12px] font-medium text-black">
-              Explore GAHN AI
+              Learning Worlds
             </span>
             <h2 className="mt-5 text-[34px] font-medium leading-[48px] tracking-[-0.9px] text-black sm:text-[36px]">
-              Start with School Help. Career Skills comes next.
+              Start with the learning world that matches your goal.
             </h2>
           </div>
           <p className="max-w-[540px] text-[15.75px] leading-7 text-black lg:justify-self-end">
-            Choose a school subject and preview lessons for free. Career Skills is coming soon. AI teaching is not live yet.
+            Create a free account and sign in to open Learning Worlds from your dashboard. These five cards are previews only; interactive AI lessons are still in development.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
+        <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {worlds.map((world, index) => {
             const Icon = world.icon;
-            const content = (
-              <div className="h-full rounded-xl bg-white p-6 shadow-[0_0_0_1px_rgba(31,107,255,0.14)]">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="grid h-11 w-11 place-items-center rounded-lg bg-[#EAF3FF] text-[#1677FF]">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <span className={world.slug === "school-help"
-                    ? "rounded-full border border-[#B8D7FF] bg-[#EFF6FF] px-3 py-1 text-[11px] font-semibold text-[#145DBA]"
-                    : "rounded-full border border-[#D9E1EA] bg-[#F6F8FA] px-3 py-1 text-[11px] font-semibold text-[#596C84]"}>
-                    {world.status}
-                  </span>
-                </div>
-                <h3 className="mt-5 text-[20px] font-semibold text-[#0B1739]">{world.title}</h3>
-                <p className="mt-2 max-w-[480px] text-[14px] leading-6 text-[#35455D]">
-                  {world.description}
-                </p>
-                <p className={world.slug === "school-help"
-                  ? "mt-6 inline-flex items-center gap-2 text-[13px] font-semibold text-[#1677FF]"
-                  : "mt-6 text-[13px] font-medium text-[#6A7D91]"}>
-                  {world.slug === "school-help" ? <>Open School Help preview <ArrowRight className="h-4 w-4" /></> : "Career lessons are not open yet"}
-                </p>
-              </div>
-            );
             return (
-              <motion.div key={world.slug} initial={{ opacity: 0, y: 24 }}
+              <motion.div
+                key={world.slug}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.5, delay: index * 0.06 }}>
-                {world.slug === "school-help" ? (
-                  <Link href="/school-help"
-                    onClick={() => posthog.capture("school_preview_opened", { location: "homepage_learning_worlds" })}
-                    className="block h-full rounded-xl outline-offset-4 transition hover:-translate-y-1 hover:shadow-[0_16px_32px_rgba(31,107,255,0.11)]">
-                    {content}
-                  </Link>
-                ) : <div aria-label="Career Skills coming soon" className="h-full cursor-default opacity-90">{content}</div>}
+                transition={{ duration: 0.5, delay: index * 0.06 }}
+              >
+                <div className="h-full rounded-lg bg-white p-6 shadow-[0_0_0_1px_rgba(31,107,255,0.14)]">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="grid h-11 w-11 place-items-center rounded-lg bg-[#EAF3FF] text-[#1677FF]">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="rounded-full bg-[#F3F8FF] px-3 py-1 text-[11px] font-semibold text-[#456282]">
+                      Account required
+                    </span>
+                  </div>
+                  <h3 className="mt-5 text-[20px] font-medium text-black">{world.title}</h3>
+                  <p className="mt-2 max-w-[420px] text-[14px] leading-6 text-black">
+                    {world.description}
+                  </p>
+                  <p className="mt-5 text-[12px] font-medium text-[#526880]">
+                    Available from your dashboard after signup
+                  </p>
+                </div>
               </motion.div>
             );
           })}
@@ -810,11 +774,24 @@ function WorldsSection() {
             onClick={() => posthog.capture("signup_clicked", { location: "learning_worlds" })}
             className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#1677FF] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0E63E8]"
           >
-            Join early access for launch updates
+            Sign up to access Learning Worlds
           </Link>
         </div>
 
-
+        <div className="mt-14 grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <span className="inline-flex rounded-full border border-[#CFE0F8] bg-white px-3 py-1 text-[12px] font-medium text-black">
+              Homework help
+            </span>
+            <h3 className="mt-5 text-[30px] font-medium leading-[42px] tracking-[-0.8px] text-black">
+              Bring the assignment you already have.
+            </h3>
+            <p className="mt-4 max-w-[460px] text-[15px] leading-7 text-black">
+              Upload the material, tell GAHN the subject and grade, and use the instructor to work through the part you do not understand.
+            </p>
+          </div>
+          <HomeworkUploadUI />
+        </div>
       </div>
     </section>
   );
@@ -823,7 +800,7 @@ function WorldsSection() {
 function StepsSection() {
   const steps = [
     ["Join early access", "Create a free account for launch updates."],
-    ["Explore School Help", "Browse class topics and the preview workspace."],
+    ["Explore a learning world", "Browse planned topics and career paths."],
     ["Preview the workspace", "See the future instructor and Magic Canvas layout."],
     ["Get launch updates", "Return when interactive AI lessons are ready."],
   ];
@@ -893,7 +870,7 @@ function CapabilityGrid() {
           Everything you need to keep your work organized.
         </h2>
         <p className="mt-5 max-w-[560px] text-[15.75px] leading-7 text-black">
-          Preview how classwork, practice, and study materials will eventually stay in one School Help workspace.
+          Save useful work, return to practice, and keep study materials in the same place as your learning worlds.
         </p>
 
         <div className="mt-12 grid gap-4 md:grid-cols-2">
@@ -1047,8 +1024,14 @@ export default function Home() {
     <main id="top" className="sequence-marketing min-h-screen bg-white text-black">
       <SiteHeader />
       <Hero />
-      <DifferenceSection />
+      <TrustStrip />
+      <InstructionSection />
+      <ToolsSection />
+      <DarkPrinciplesSection />
+      <SystemSection />
       <WorldsSection />
+      <StepsSection />
+      <CapabilityGrid />
       <EarlyAccessVoices />
       <FaqSection />
       <ClosingCta />

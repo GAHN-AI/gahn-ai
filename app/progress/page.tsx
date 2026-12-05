@@ -150,7 +150,7 @@ export default function ProgressPage() {
                   <Target className="mx-auto h-8 w-8 text-[#1677FF]" />
                   <h2 className="mt-3 text-lg font-extrabold">No lesson evidence yet</h2>
                   <p className="mt-2 text-sm leading-6 text-black">
-                    When you complete learning activities, your checked answers and mastery progress will appear here. Return to your dashboard to explore School Help topics.
+                    When you complete learning activities, your checked answers and mastery progress will appear here. Return to your dashboard to choose a learning world.
                   </p>
 
                 </div>

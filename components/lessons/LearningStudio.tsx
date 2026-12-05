@@ -748,7 +748,7 @@ export default function LearningStudio({
                 Existing accounts and saved learning records are preserved.
               </p>
               <Link href="/#learning-worlds" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#1677FF] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#0F65E8]">
-                <ArrowRight className="h-4 w-4" /> Explore School Help
+                <ArrowRight className="h-4 w-4" /> Explore Learning Worlds
               </Link>
             </div>
           </div>

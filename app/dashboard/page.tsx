@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 
-import { BookWorldIcon, CanvasIcon, CareerWorldIcon, PathIcon, SchoolWorldIcon } from "@/components/brand/WorldIcons";
+import { BookWorldIcon, BrainWorldIcon, CanvasIcon, CareerWorldIcon, KnowledgeWorldIcon, PathIcon, SchoolWorldIcon } from "@/components/brand/WorldIcons";
 
 
 import Link from "next/link";
@@ -33,25 +33,46 @@ const worlds: {
   subtitle: string;
   eyebrow: string;
   imageUrl: string;
-  status: "Live Preview" | "Coming Soon";
 }[] = [
-  {
-    slug: "school-help",
-    Icon: SchoolWorldIcon,
-    title: "School Help",
-    subtitle: "Sync today's classwork, paper worksheets, or study guides and master what your teacher covered before tomorrow.",
-    eyebrow: "SCHOOL WORLD",
-    status: "Live Preview",
-    imageUrl: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=84",
-  },
   {
     slug: "career-skills",
     Icon: CareerWorldIcon,
     title: "Career Skills",
-    subtitle: "Guided, hands-on paths for software, AI, finance, and digital careers—unlocking next.",
+    subtitle: "Online-practice career skills in software, data, marketing, finance, creative work and remote support.",
     eyebrow: "CAREER WORLD",
-    status: "Coming Soon",
     imageUrl: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=82",
+  },
+  {
+    slug: "school-help",
+    Icon: SchoolWorldIcon,
+    title: "School Help",
+    subtitle: "Math, science, English, reading, study skills, and homework help.",
+    eyebrow: "SCHOOL WORLD",
+    imageUrl: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=84",
+  },
+  {
+    slug: "brain-development",
+    Icon: BrainWorldIcon,
+    title: "Brain Development",
+    subtitle: "Memory, focus, reasoning, habits, and learning performance.",
+    eyebrow: "BRAIN WORLD",
+    imageUrl: "https://images.unsplash.com/photo-1777301498237-576a26e10986?auto=format&fit=crop&w=1200&q=82",
+  },
+  {
+    slug: "general-knowledge",
+    Icon: KnowledgeWorldIcon,
+    title: "General Knowledge",
+    subtitle: "History, technology, culture, life skills, and useful knowledge.",
+    eyebrow: "KNOWLEDGE WORLD",
+    imageUrl: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=1200&q=82",
+  },
+  {
+    slug: "book-intelligence",
+    Icon: BookWorldIcon,
+    title: "Book Intelligence",
+    subtitle: "Learn from books through guided explanations and practice.",
+    eyebrow: "BOOK WORLD",
+    imageUrl: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1200&q=82",
   },
 ];
 
@@ -124,7 +145,7 @@ function WorldPreview({
       <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-white/80">
-            Learning area
+            Learning world
           </p>
           <p className="mt-1 truncate text-base font-semibold text-white">{title}</p>
         </div>
@@ -324,7 +345,7 @@ export default function DashboardPage() {
             <input
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search School Help or Career Skills"
+              placeholder="Search learning worlds"
               className="h-10 w-full rounded-lg border border-[#DEDFE4] bg-white pl-9 pr-3 text-sm outline-none transition placeholder:text-[#9698A1] focus:border-[#A9C9FF] focus:ring-2 focus:ring-[#EAF2FF]"
             />
           </div>
@@ -429,7 +450,7 @@ export default function DashboardPage() {
                 <div>
                   <p className="text-base font-semibold text-[#0B1739]">Your free early-access account is ready</p>
                   <p className="mt-1 text-sm leading-6 text-[#3B4F75]">
-                    School Help is ready to preview and Career Skills is coming soon. AI instructor-led lessons are still in development.
+                    Your account is ready to browse all five Learning Worlds. Instructor-led lessons are still in development.
                   </p>
                 </div>
                 <button
@@ -445,7 +466,7 @@ export default function DashboardPage() {
               <div role="status" className="mb-6 rounded-xl border border-[#BDD3FF] bg-[#F1F7FF] px-5 py-4">
                 <p className="text-sm font-bold text-[#0B1739]">GAHN AI early access</p>
                 <p className="mt-1 text-sm leading-6 text-[#40536D]">
-                  You can explore a School Help workspace preview and example lesson topics.
+                  You can explore career paths, learning topics and the future lesson workspace.
                   Interactive AI lessons are not available yet. Your account remains active for launch updates.
                 </p>
               </div>
@@ -465,10 +486,10 @@ export default function DashboardPage() {
                   </span>
                   <span>
                     <span className="block text-sm font-semibold text-[#1D1E24]">
-                      Explore subjects
+                      Browse learning worlds
                     </span>
                     <span className="mt-0.5 block text-xs text-[#6C6D75]">
-                      School Help preview or Career Skills coming soon
+                      Choose the world that matches your goal
                     </span>
                   </span>
                 </a>
@@ -491,7 +512,7 @@ export default function DashboardPage() {
                 </Link>
 
                 <Link
-                  href="/school-help"
+                  href="/learn/school-help/homework-upload"
                   className="group flex min-h-[76px] items-center gap-4 rounded-xl border border-[#E2E3E7] bg-white px-5 py-4 transition hover:border-[#C6D9FF] hover:shadow-[0_8px_24px_rgba(29,30,36,0.05)]"
                 >
                   <span className="grid h-9 w-9 place-items-center rounded-lg border border-[#D7E5FF] text-[#0B5CFF]">
@@ -499,10 +520,10 @@ export default function DashboardPage() {
                   </span>
                   <span>
                     <span className="block text-sm font-semibold text-[#1D1E24]">
-                      Preview School Help
+                      Upload school homework
                     </span>
                     <span className="mt-0.5 block text-xs text-[#6C6D75]">
-                      Explore paper, Chromebook, and topic input previews
+                      Get guided help with an assignment you already have
                     </span>
                   </span>
                 </Link>
@@ -520,7 +541,7 @@ export default function DashboardPage() {
                       : "text-[#5C5E66] hover:bg-[#F6F6F8]"
                   }`}
                 >
-                  Explore
+                  Learning worlds
                 </button>
                 <button
                   type="button"
@@ -537,40 +558,35 @@ export default function DashboardPage() {
 
               {view === "worlds" ? (
                 <>
-                  <div className="mt-6 grid gap-x-5 gap-y-8 md:grid-cols-2">
-                    {filteredWorlds.map(({ slug, Icon, title, subtitle, eyebrow, imageUrl, status }) => {
-                      const card = (
-                        <>
-                          <div className={status === "Live Preview"
-                            ? "transition duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[0_14px_30px_rgba(29,30,36,0.08)]"
-                            : "opacity-75"}>
-                            <WorldPreview imageUrl={imageUrl} Icon={Icon} title={title} />
-                          </div>
-                          <div className="mt-3 px-0.5">
-                            <span className={status === "Live Preview"
-                              ? "inline-flex rounded-full bg-[#EDF5FF] px-2.5 py-1 text-xs font-semibold text-[#1664C7]"
-                              : "inline-flex rounded-full bg-[#F0F2F5] px-2.5 py-1 text-xs font-semibold text-[#617085]"}>
-                              {status}
-                            </span>
-                            <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.13em] text-[#8B8D96]">{eyebrow}</p>
-                            <h2 className="mt-1 text-[16px] font-semibold text-[#1D1E24]">{title}</h2>
-                            <p className="mt-1 text-[13px] leading-5 text-[#6C6D75]">{subtitle}</p>
-                            {status === "Live Preview" && <span className="mt-2 inline-flex text-sm font-semibold text-[#0B5CFF]">Open School Help preview</span>}
-                          </div>
-                        </>
-                      );
-                      return status === "Live Preview" ? (
-                        <Link key={slug} href="/school-help" className="group block min-w-0" aria-label="Open School Help live preview">{card}</Link>
-                      ) : (
-                        <div key={slug} className="block min-w-0 cursor-default" aria-label="Career Skills coming soon">{card}</div>
-                      );
-                    })}
+                  <div className="mt-6 grid gap-x-5 gap-y-8 md:grid-cols-2 xl:grid-cols-3">
+                    {filteredWorlds.map(({ slug, Icon, title, subtitle, eyebrow, imageUrl }) => (
+                      <Link
+                        key={slug}
+                        href={`/learn/${slug}`}
+                        className="group block min-w-0"
+                      >
+                        <div className="transition duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[0_14px_30px_rgba(29,30,36,0.08)]">
+                          <WorldPreview imageUrl={imageUrl} Icon={Icon} title={title} />
+                        </div>
+                        <div className="mt-3 px-0.5">
+                          <p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-[#8B8D96]">
+                            {eyebrow}
+                          </p>
+                          <h2 className="mt-1 text-[16px] font-semibold text-[#1D1E24]">
+                            {title}
+                          </h2>
+                          <p className="mt-1 text-[13px] leading-5 text-[#6C6D75]">
+                            {subtitle}
+                          </p>
+                        </div>
+                      </Link>
+                    ))}
                   </div>
 
                   {filteredWorlds.length === 0 && (
                     <div className="mt-8 rounded-xl border border-dashed border-[#D9DADE] bg-[#FAFAFB] p-8 text-center">
                       <p className="text-sm font-semibold text-[#1D1E24]">
-                        No subject area matches “{searchQuery}”.
+                        No learning world matches “{searchQuery}”.
                       </p>
                       <button
                         type="button"
@@ -612,7 +628,7 @@ export default function DashboardPage() {
                         No lesson started yet
                       </h3>
                       <p className="mt-2 text-sm leading-6 text-[#6C6D75]">
-                        Explore School Help topics and preview the upcoming lesson workspace.
+                        Explore a learning world and preview the upcoming lesson workspace.
                       </p>
                     </button>
                   )}

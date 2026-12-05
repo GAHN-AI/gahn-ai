@@ -136,7 +136,7 @@ export default function TermsPage() {
             </p>
 
             <p>
-              Features, available subject areas, lesson limits, instructors,
+              Features, available learning worlds, lesson limits, instructors,
               and subscription benefits may vary by plan and may change as the
               platform develops.
             </p>
