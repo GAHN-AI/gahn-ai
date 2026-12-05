@@ -1,9 +1,6 @@
 export const AVAILABLE_LEARNING_WORLDS = [
   "career-skills",
   "school-help",
-  "brain-development",
-  "general-knowledge",
-  "book-intelligence",
 ] as const;
 
 export type AvailableLearningWorld =
@@ -21,7 +18,4 @@ export const LEARNING_WORLD_AVAILABILITY: Record<
 > = {
   "career-skills": { available: true, label: "Available" },
   "school-help": { available: true, label: "Available" },
-  "brain-development": { available: true, label: "Available" },
-  "general-knowledge": { available: true, label: "Available" },
-  "book-intelligence": { available: true, label: "Available" },
 };
