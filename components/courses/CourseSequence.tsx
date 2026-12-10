@@ -142,6 +142,7 @@ export default function CourseSequence({
                   )
                 ) : null}
               </summary>
+              {workspace && current ? <div className="min-h-24" /> : <>
               <ol className="divide-y divide-[#EEF2F6]">
                 {section.lessons.map((lesson, i) => {
                   const absolute = start + i;
@@ -216,6 +217,7 @@ export default function CourseSequence({
                   {section.practice}
                 </p>
               </div>
+              </>}
             </details>
           );
         })}
