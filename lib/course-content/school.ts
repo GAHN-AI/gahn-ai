@@ -1,6 +1,14 @@
 import { readUnits } from "./schema";
 
 export const schoolUnits = readUnits(`
+social-sources|Historical sources and evidence|Primary and secondary sources;Chronology;Perspective;Corroboration|Compare two accounts of an event
+social-geography|Geography and human settlement|Map reading;Physical geography;Population;Migration|Explain settlement patterns using a map
+social-ancient|Ancient civilizations|Early societies;Government;Trade;Cultural achievements|Compare two ancient civilizations
+social-world|World history|Empires;Global exchange;Industrialization;Modern conflicts|Build a timeline of major changes
+social-us|United States history|Colonial societies;Independence;Civil War and Reconstruction;Industrialization;Civil rights|Analyze a historical turning point
+social-civics|Civics and government|Constitutions;Branches of government;Rights and responsibilities;Civic participation|Explain how a public decision is made
+social-economics|Economics|Scarcity;Supply and demand;Markets;Public policy|Compare economic choices in a scenario
+social-research|Social science research|Research questions;Evidence evaluation;Comparative analysis;Argument writing|Write a supported social science argument
 whole-number|Whole numbers and calculation|Place value and expanded notation;Compare and round whole numbers;Multi-digit multiplication;Long division and remainders;Factors and multiples;Order of operations|Explain and check a multi-step shopping calculation
 fractions|Fractions and mixed numbers|Equivalent fractions with models;Simplify with common factors;Compare fractions on a number line;Add and subtract unlike denominators;Multiply fractions and mixed numbers;Divide fractions and explain the reciprocal|Solve a recipe-scaling problem with labeled models
 decimals|Decimals and percentages|Decimal place value;Add and subtract decimals;Multiply and divide decimals;Convert fractions and decimals;Find a percent of a quantity;Estimate to check a decimal answer|Compare three sale prices including a percentage discount
@@ -99,6 +107,14 @@ independent-study|Independent study projects|Define a learning question;Select s
 `);
 
 export const schoolSequences: Record<string, string[]> = {
+  "social-studies/grade-6": ["social-sources","social-geography","social-ancient"],
+  "social-studies/grade-7": ["social-sources","social-civics","social-economics"],
+  "social-studies/grade-8": ["social-sources","social-us","social-civics"],
+  "social-studies/grade-9": ["social-geography","social-world","social-sources"],
+  "social-studies/grade-10": ["social-world","social-economics","social-research"],
+  "social-studies/grade-11": ["social-us","social-sources","social-research"],
+  "social-studies/grade-12": ["social-civics","social-economics","social-research"],
+  "social-studies/college": ["social-research","social-world","social-civics","social-economics"],
   "math/grade-6": [
     "whole-number",
     "fractions",
