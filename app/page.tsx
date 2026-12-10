@@ -378,11 +378,11 @@ function InstructionSection() {
         <FeatureRow
           eyebrow="Private AI instruction"
           title="Built for teaching, not another answer box."
-          body="GAHN is designed around a teaching loop that keeps the learner involved. The instructor explains the idea, asks a question, evaluates the response, and changes the explanation when the learner is still confused."
+          body="The instructor teaches, checks your understanding and explains difficult ideas again."
           points={[
-            "Questions are part of the lesson, not an afterthought.",
-            "Wrong answers trigger feedback and a different explanation.",
-            "Practice happens before the learner moves on.",
+            "Answer questions during lessons.",
+            "Get feedback and a new explanation.",
+            "Practice before moving on.",
           ]}
           visual={<TutorFlowUI />}
         />
@@ -392,11 +392,11 @@ function InstructionSection() {
         <FeatureRow
           eyebrow="School Help"
           title="Use school material as part of the lesson."
-          body="School Help can work from the assignment a learner already has. The instructor can guide the student through reading, reasoning, writing, math, science, and other subject work."
+          body="Learn from your own school assignments with step-by-step guidance."
           points={[
             "Use worksheets, screenshots, readings, PDFs, and documents.",
-            "Keep the explanation connected to the learner's grade and subject.",
-            "Ask the learner to explain ideas in their own words.",
+            "Learn at your grade and subject level.",
+            "Explain ideas in your own words.",
           ]}
           visual={<HistoryLessonUI />}
           reverse
@@ -462,39 +462,67 @@ function DarkPrinciplesSection() {
   // Study strategies are disclosed here; the future tutor will use everyday
   // learning instructions rather than distracting students with method labels.
   const studyMethods = [
-    {
-      name: "Active recall + spaced repetition",
-      description: "Recall key ideas, then revisit them later.",
-    },
-    {
-      name: "Pomodoro focus blocks",
-      description: "Work on one task, then take a short break.",
-    },
-    {
-      name: "Deliberate practice",
-      description: "Improve a weak skill with feedback and retries.",
-    },
-    {
-      name: "Feynman + Socratic questions",
-      description: "Explain ideas simply and answer why or how.",
-    },
-    {
-      name: "Interleaving + worked examples",
-      description: "Study one example, then solve varied problems.",
-    },
-    {
-      name: "Cornell notes + preview and review",
-      description: "Organize key points and revisit what matters.",
-    },
-    {
-      name: "Error notebooks + Kaizen + Hansei",
-      description: "Correct mistakes and make small improvements.",
-    },
-    {
-      name: "Dual coding + visual examples",
-      description: "Connect spoken lessons with diagrams and sketches.",
-    },
-  ];
+  {
+    "name": "Active recall",
+    "description": "Recall information without looking at your notes."
+  },
+  {
+    "name": "Spaced repetition",
+    "description": "Review ideas at increasing intervals."
+  },
+  {
+    "name": "Pomodoro focus blocks",
+    "description": "Focus on one task, then take a short break."
+  },
+  {
+    "name": "Deliberate practice",
+    "description": "Improve weak skills through feedback and retries."
+  },
+  {
+    "name": "Feynman technique",
+    "description": "Explain an idea in simple words."
+  },
+  {
+    "name": "Socratic questioning",
+    "description": "Answer questions that develop your reasoning."
+  },
+  {
+    "name": "Interleaving",
+    "description": "Mix related topics during practice."
+  },
+  {
+    "name": "Worked examples",
+    "description": "Study a solved example before trying your own."
+  },
+  {
+    "name": "Cornell notes",
+    "description": "Organize notes into cues, details and summaries."
+  },
+  {
+    "name": "Preview and review",
+    "description": "Preview a topic and revisit key ideas afterward."
+  },
+  {
+    "name": "Error notebooks",
+    "description": "Record mistakes and correct them."
+  },
+  {
+    "name": "Kaizen",
+    "description": "Make small, consistent improvements."
+  },
+  {
+    "name": "Hansei",
+    "description": "Reflect on what worked and what needs improvement."
+  },
+  {
+    "name": "Dual coding",
+    "description": "Combine words and pictures to remember ideas."
+  },
+  {
+    "name": "Visual examples",
+    "description": "Use diagrams and demonstrations to clarify concepts."
+  }
+];
 
   return (
     <section id="adaptive-learning" aria-labelledby="adaptive-learning-title" className="scroll-mt-24 bg-[#0B4FD6] py-16 text-white sm:py-20">
@@ -507,7 +535,7 @@ function DarkPrinciplesSection() {
             Teaching that adjusts as you learn.
           </h2>
           <p className="mt-3 max-w-[740px] text-base leading-7 text-white/95">
-            Your future AI tutor will choose study methods based on your answers, mistakes, and progress. You focus on learning, not figuring out which method to use.
+            Your future tutor will choose study methods based on your answers and progress.
           </p>
         </div>
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -521,7 +549,7 @@ function DarkPrinciplesSection() {
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <div className="rounded-lg border border-white/20 bg-white/10 px-5 py-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-white/75">On your computer</p>
-            <p className="mt-2 text-sm leading-6">“Open VS Code. Fix this one error, then run the test.”</p>
+            <p className="mt-2 text-sm leading-6">“Try this practical exercise, then explain your result.”</p>
           </div>
           <div className="rounded-lg border border-white/20 bg-white/10 px-5 py-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-white/75">On paper</p>
@@ -543,7 +571,7 @@ function LearningSystemMap() {
   const flow = [
     {
       title: "The AI instructor teaches the concept",
-      text: "GAHN explains the topic using clear language, examples, diagrams, equations, code, or the school material you uploaded.",
+      text: "GAHN explains the topic using clear language, examples, diagrams, demonstrations or your school material.",
     },
     {
       title: "You answer a question",

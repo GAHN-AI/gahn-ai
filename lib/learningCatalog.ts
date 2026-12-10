@@ -98,6 +98,12 @@ export const learningSectionsByWorld: Record<string, LearningSection[]> = {
       "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1200&q=80"
     ),
     schoolSubject(
+      "Social Studies",
+      "Explore history, geography, civics, economics and how societies develop.",
+      ["History", "Geography", "Civics", "Economics"],
+      "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1200&q=80"
+    ),
+    schoolSubject(
       "English & Writing",
       "Improve grammar, writing, essays, argument, vocabulary, and clear written communication.",
       ["Writing", "Grammar", "Evidence", "Revision"],
