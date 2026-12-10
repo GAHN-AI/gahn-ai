@@ -28,7 +28,7 @@ const plans: Plan[] = [
     features: [
       "Free early-access account",
       "Explore 2 Learning Worlds: Career Skills and School Help",
-      "Browse digital career paths and grade-level school curricula",
+      "Browse career paths and grade-level school curricula",
       "Preview the instructor and Magic Canvas workspace",
       "Receive launch updates by email",
     ],
@@ -43,8 +43,8 @@ const plans: Plan[] = [
     featured: true,
     features: [
       "Everything in Free Plan, including both Learning Worlds",
-      "Live AI instructor minutes to be finalized before launch",
-      "Private real-time voice lessons across both worlds (planned)",
+      "100 live instructor minutes per month · up to 25 minutes per session",
+      "Private live video lessons in both learning worlds (planned)",
       "Adaptive re-teaching and guided practice (planned)",
       "Understanding checks and retries before advancing (planned)",
       "Guided school homework help from worksheets, PDFs and screenshots (planned)",
@@ -61,13 +61,13 @@ const plans: Plan[] = [
     available: false,
     features: [
       "Everything in Learner Plus for both worlds",
-      "Extended live instructor usage (final allowance pending)",
-      "Advanced Magic Canvas for visual explanations (planned)",
-      "Code workspace for hands-on career practice (planned)",
-      "Guided computer-based practice (planned)",
+      "270 live instructor minutes per month · up to 45 minutes per session",
+      "Magic Canvas diagrams, demonstrations and interactive exercises (planned)",
+      "Interactive workspace for practical career exercises (planned)",
+      "Guided practice using tools relevant to your chosen field (planned)",
       "Deeper worksheet and document analysis (planned)",
       "Review continuity across sessions (planned)",
-      "Detailed progress and mastery insights (planned)",
+      "Progress reports showing completed lessons and skills to review (planned)",
     ],
   },
   {
@@ -79,8 +79,8 @@ const plans: Plan[] = [
     available: false,
     features: [
       "Everything in Mastery for both worlds",
-      "Career-focused live instructor usage (final allowance pending)",
-      "Structured digital career programs (planned)",
+      "540 live instructor minutes per month · up to 90 minutes per session",
+      "Structured career courses from beginner to advanced (planned)",
       "Portfolio projects and applied practice (planned)",
       "Career simulations for real work scenarios (planned)",
       "Mock interview practice (planned)",
@@ -93,8 +93,8 @@ const plans: Plan[] = [
 const comparisonRows = [
   ["Both Learning Worlds and curriculum previews", "Included", "Included", "Included", "Included"],
   ["Interactive lessons", "Not launched", "Planned", "Planned", "Planned"],
-  ["Included AI tutor minutes per billing month", "Not included", "To be announced", "To be announced", "To be announced"],
-  ["Maximum duration per live tutor session", "Not included", "To be announced", "To be announced", "To be announced"],
+  ["Included AI tutor minutes per billing month", "Not included", "100 (proposed)", "270 (proposed)", "540 (proposed)"],
+  ["Maximum duration per live tutor session", "Not included", "25 minutes", "45 minutes", "90 minutes"],
   ["Homework file uploads", "Not included", "Planned", "Planned", "Planned"],
   ["Study guides and review questions", "Not included", "Planned", "Planned", "Planned"],
   ["Advanced Magic Canvas", "Not included", "Not included", "Planned", "Planned"],
@@ -275,7 +275,7 @@ export default function PricingPage() {
             Choose the learning plan that fits you
           </h1>
           <p className="mx-auto mt-5 max-w-3xl text-base font-medium leading-7 text-black">
-            Early access is free. Interactive lessons and paid plans are not launched yet. Before subscriptions open, each paid tier will clearly show its included tutor minutes per billing month and the maximum length of one live session.
+            Early access is free. Interactive lessons and paid plans are not launched yet. Paid plans show proposed monthly minutes and session limits, subject to final provider pricing.
           </p>
         </div>
       </section>
@@ -307,7 +307,7 @@ export default function PricingPage() {
               See exactly what changes between plans
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-black">
-              Paid plans are previews, not purchasable subscriptions. Monthly tutor-minute allowances, individual session limits and any overage policy will be published before checkout is enabled.
+              Paid plans are previews, not purchasable subscriptions. The proposed time allowances below are subject to confirmation before checkout opens.
             </p>
           </div>
 
