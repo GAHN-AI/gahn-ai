@@ -31,6 +31,15 @@ export default function CourseSequence({
   workspace = false,
 }: Props) {
   const container = useRef<HTMLDivElement>(null);
+  if (workspace) {
+    return (
+      <section id="curriculum" aria-labelledby="curriculum-heading" className="scroll-mt-8">
+        <p className="gahn-eyebrow">Your learning sequence</p>
+        <h2 id="curriculum-heading" className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Course content</h2>
+        <div className="mt-6 min-h-[240px] rounded-xl border border-[#D9E2ED] bg-white" />
+      </section>
+    );
+  }
   const sectionsWithOffsets = sections.map((section, index) => ({
     section,
     start: sections
@@ -142,7 +151,7 @@ export default function CourseSequence({
                   )
                 ) : null}
               </summary>
-              {workspace && current ? <div className="min-h-24" /> : <>
+              <>
               <ol className="divide-y divide-[#EEF2F6]">
                 {section.lessons.map((lesson, i) => {
                   const absolute = start + i;
@@ -217,7 +226,7 @@ export default function CourseSequence({
                   {section.practice}
                 </p>
               </div>
-              </>}
+              </>
             </details>
           );
         })}
