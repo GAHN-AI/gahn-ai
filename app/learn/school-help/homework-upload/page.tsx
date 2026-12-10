@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowLeft, FileText, GraduationCap, Upload } from "lucide-react";
+import { ArrowLeft, FileText, GraduationCap, ImagePlus, Upload } from "lucide-react";
 
 import { lessonIdFromParts } from "@/lib/ai/lessonEngine";
-import { getPracticalSkillRoadmap } from "@/lib/practicalSkillRoadmaps";
 import { INTERACTIVE_LESSONS_AVAILABLE } from "@/lib/lessonLaunch";
 import { supabase } from "@/lib/supabaseClient";
 
@@ -23,13 +22,13 @@ const levels = [
 const subjects = [
   "Math",
   "Science",
+  "Social Studies",
   "English & Writing",
   "Reading & Study Skills",
   "Other",
 ];
 
 export default function HomeworkUploadPage() {
-  const homeworkRoadmap = getPracticalSkillRoadmap("school-help", "homework-upload", "homework-upload");
   const [subject, setSubject] = useState("Science");
   const [level, setLevel] = useState("Grade 9");
   const [topic, setTopic] = useState("");
@@ -201,37 +200,11 @@ export default function HomeworkUploadPage() {
         </div>
       </section>
 
-      {homeworkRoadmap && (
-        <section aria-labelledby="homework-skills" className="mx-auto max-w-[1180px] px-5 pt-8 sm:px-8">
-          <div className="rounded-2xl border border-[#E1E3E8] bg-white p-5 sm:p-6">
-            <h2 id="homework-skills" className="text-xl font-semibold text-[#0B1739]">Skills you&apos;ll learn</h2>
-            <ol className="mt-4 grid gap-3 md:grid-cols-2">
-              {homeworkRoadmap.steps.map((step, index) => (
-                <li key={step.phase} className="flex gap-3 rounded-xl bg-[#F7F9FC] p-4">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#EAF2FF] text-sm font-bold text-[#0B5CFF]">{index + 1}</span>
-                  <div>
-                    <h3 className="text-sm font-semibold text-[#0B1739]">{step.phase.slice(5)}</h3>
-                    <p className="mt-1 text-sm leading-6 text-[#40536D]">{step.detail}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      )}
-
       {!INTERACTIVE_LESSONS_AVAILABLE ? (
         <section className="mx-auto max-w-[1180px] px-5 py-8 sm:px-8">
-          <div className="rounded-2xl border border-[#D7E3F2] bg-[#F1F7FF] p-6 sm:p-8">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0B5CFF]">Early access preview</p>
-            <h2 className="mt-2 text-2xl font-bold text-[#0B1739]">Homework help is coming later</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-[#40536D]">
-              GAHN is not accepting homework uploads yet. This feature will become available after the
-              AI instructor is ready. You can explore School Help topics and planned learning skills now.
-            </p>
-            <Link href="/learn/school-help" className="mt-5 inline-flex rounded-xl bg-[#0B5CFF] px-5 py-3 text-sm font-bold text-white">
-              Explore School Help
-            </Link>
+          <div className="flex min-h-[280px] flex-col items-center justify-center gap-5 rounded-2xl border border-dashed border-[#C9D6E5] bg-white p-8">
+            <ImagePlus aria-hidden="true" className="h-16 w-16 text-[#1677FF]" strokeWidth={1.4} />
+            <button type="button" disabled title="Upload preview only" className="cursor-not-allowed rounded-xl bg-[#0B5CFF] px-6 py-3 text-sm font-semibold text-white">Upload assignment</button>
           </div>
         </section>
       ) : (
