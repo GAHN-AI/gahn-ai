@@ -53,7 +53,7 @@ function Logo() {
   return (
     <span className="flex items-center gap-3">
       <Image unoptimized width={64} height={64}
-        src="/logo/favicon.png"
+        src="/logo/websiteicon.png"
         alt=""
         className="h-8 w-8 rounded-full object-cover"
       />

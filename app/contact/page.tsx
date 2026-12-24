@@ -86,7 +86,7 @@ export default function ContactPage() {
         <header className="flex items-center justify-between gap-4">
           <Link href="/" className="flex min-w-0 items-center gap-3">
             <Image unoptimized width={64} height={64}
-              src="/logo/favicon.png"
+              src="/logo/websiteicon.png"
               alt="GAHN AI"
               className="h-11 w-11 flex-none rounded-full object-cover"
             />

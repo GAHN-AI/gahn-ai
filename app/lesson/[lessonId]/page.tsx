@@ -97,7 +97,7 @@ export default async function LessonPage({
             className="flex items-center gap-2 text-sm font-semibold"
           >
             <Image
-              src="/logo/favicon.png"
+              src="/logo/websiteicon.png"
               alt=""
               width={28}
               height={28}
