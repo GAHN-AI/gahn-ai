@@ -78,7 +78,7 @@ export default function UpdatePasswordPage() {
       <div className="mx-auto max-w-xl">
         <header className="mb-8 text-center">
           <Link href="/" aria-label="GAHN AI home" className="inline-flex flex-col items-center">
-            <Image unoptimized width={64} height={64} src="/logo/favicon.png" alt="" className="mb-3 h-16 w-16 object-contain" />
+            <Image unoptimized width={64} height={64} src="/logo/websiteicon.png" alt="" className="mb-3 h-16 w-16 object-contain" />
             <span className="text-3xl font-black">GAHN AI</span>
           </Link>
           <p className="mt-2 text-xs font-bold uppercase tracking-[0.12em]">Global AI Human Helper Network</p>

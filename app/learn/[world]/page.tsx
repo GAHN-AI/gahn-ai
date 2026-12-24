@@ -134,7 +134,7 @@ export default async function LearningWorldPage({ params: routeParams }: { param
           <div className="flex items-center gap-3">
 
             <Link href="/" className="flex items-center gap-2 text-sm font-semibold text-[#0B1739]">
-              <Image unoptimized width={64} height={64} src="/logo/favicon.png" alt="" className="h-7 w-7 rounded-full object-cover" />
+              <Image unoptimized width={64} height={64} src="/logo/websiteicon.png" alt="" className="h-7 w-7 rounded-full object-cover" />
               GAHN AI
             </Link>
           </div>

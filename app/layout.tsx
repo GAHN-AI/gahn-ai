@@ -27,6 +27,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "GAHN AI",
+  icons: { icon: "/logo/fav.png" },
   description:
     "Explore GAHN AI's two Learning Worlds: Career Skills and School Help, with structured digital career and school subject curricula. Join early access while the learning platform is in development.",
 };

@@ -46,7 +46,7 @@ export default async function CareerIndustryPage({ params }: Props) {
             className="inline-flex items-center gap-2 text-sm font-semibold"
           >
             <Image
-              src="/logo/favicon.png"
+              src="/logo/websiteicon.png"
               width={28}
               height={28}
               alt=""

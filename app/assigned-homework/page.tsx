@@ -72,7 +72,7 @@ export default function AssignedHomeworkPage() {
 
           <div className="flex items-center gap-2">
             <Image unoptimized width={64} height={64}
-              src="/logo/favicon.png"
+              src="/logo/websiteicon.png"
               alt=""
               className="h-7 w-7 rounded-full object-cover"
             />

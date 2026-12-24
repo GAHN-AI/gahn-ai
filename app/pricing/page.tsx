@@ -246,7 +246,7 @@ export default function PricingPage() {
         <nav className="mx-auto flex min-h-[74px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
           <Link href="/" className="flex items-center gap-3">
             <Image unoptimized width={64} height={64}
-              src="/logo/favicon.png"
+              src="/logo/websiteicon.png"
               alt="GAHN AI"
               className="h-10 w-10 rounded-full object-cover"
             />
